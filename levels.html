@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomy Levels L1–L5 — Agentic AI Security</title>
+  <meta name="description" content="The five-level AI agent autonomy taxonomy with concrete IT environment requirements per level — host, network, privilege, authentication, logging, and governance." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon">A</div>
+      Agentic AI Security
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="incidents.html">Incidents</a></li>
+      <li><a href="levels.html">Autonomy Levels</a></li>
+      <li><a href="standards.html">Standards</a></li>
+      <li><a href="recommendations.html">Guidance</a></li>
+      <li><a href="resources.html">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-eyebrow">The Framework</div>
+    <h1>AI Agent<br><span class="hero-accent-line">Autonomy Levels L1–L5</span></h1>
+    <p class="lead">
+      A structured taxonomy mapping agent behaviour to concrete IT environment requirements.
+      Autonomy level is a design decision, not an inherent model property.
+      The same model can be deployed at L2 or L4 depending on how it is constrained.
+    </p>
+  </div>
+</section>
+
+<!-- Principle callout -->
+<section class="section-sm">
+  <div class="container">
+    <div class="callout callout-info">
+      <div class="callout-title">ℹ Core Principle</div>
+      <p>
+        <strong>Autonomy level is independent of model capability.</strong>
+        A highly capable model constrained through workflow design — such as a VS Code agent running in
+        accept/reject mode where the developer approves each proposed change — operates at L2: managed risk,
+        appropriate without special infrastructure. The same model running fully autonomously with root access
+        and no human checkpoints is L4: a completely different risk posture requiring dedicated infrastructure
+        and executive governance.
+      </p>
+      <p style="margin-top:.5rem;">
+        <strong>Risk is not autonomy alone.</strong>
+        The three-axis risk model accounts for Autonomy Level × Action Domain × Data Sensitivity.
+        A fully autonomous agent (L4) summarising public research documents is lower risk than an L2 agent
+        with write access to a production database.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Three-Axis Risk Model -->
+<section class="section section-alt" id="risk-model">
+  <div class="container">
+    <div class="section-header">
+      <h2>The Three-Axis Risk Model</h2>
+      <p class="section-sub">Source: Cloud Security Alliance Capabilities-Based Risk Assessment (CBRA), January 2026.</p>
+    </div>
+
+    <div class="risk-formula">
+      <code>Risk = f( Autonomy Level × Action Domain × Data Sensitivity )</code>
+    </div>
+
+    <div class="risk-model">
+      <div class="risk-axis">
+        <div class="risk-axis-icon">🤖</div>
+        <h4>Autonomy Level</h4>
+        <p>How much independent decision-making authority the agent has between human checkpoints. L1 (full operator control) through L5 (no effective controls).</p>
+      </div>
+      <div class="risk-axis">
+        <div class="risk-axis-icon">⚙️</div>
+        <h4>Action Domain</h4>
+        <p>The category of actions the agent can take: read-only, local write, filesystem access, API calls, code execution, network access, production system access.</p>
+      </div>
+      <div class="risk-axis">
+        <div class="risk-axis-icon">🗂️</div>
+        <h4>Data Sensitivity</h4>
+        <p>The classification of data accessible to the agent: public, internal, confidential, regulated (GDPR/HIPAA/FERPA), or secret/production-credential level.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-caution">
+      <div class="callout-title">⚠ Worked Example</div>
+      <p>
+        <strong>Scenario A:</strong> A Cursor agent (L3 autonomy) operating on a sandboxed developer VM
+        with access only to a local code repository containing no regulated data. Action domain: local file write.
+        Data sensitivity: internal. <strong>Aggregate risk: Elevated — requires container isolation and audit log, but within normal institutional IT capability.</strong>
+      </p>
+      <p style="margin-top:.5rem;">
+        <strong>Scenario B:</strong> The same Cursor agent (L3 autonomy) but running on the developer's primary
+        workstation with SSH keys, AWS credentials, and access to a production database in the environment.
+        Action domain: production system access. Data sensitivity: regulated.
+        <strong>Aggregate risk: High/Prohibitive — requires L4-level controls or must not be deployed in this configuration.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Level Cards -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Level Definitions and Environment Requirements</h2>
+      <p class="section-sub">Each level includes the minimum viable IT environment controls required for deployment at that level.
+        Controls are additive: L3 requires all L2 controls plus additional isolation requirements.</p>
+    </div>
+
+    <div class="level-cards">
+
+      <!-- L1 -->
+      <div class="level-card" id="l1">
+        <div class="level-card-header">
+          <div class="level-badge lv1"><span class="lv">Level</span><span class="ln">1</span></div>
+          <div>
+            <h3 style="color:var(--l1);">L1 — Operator</h3>
+            <p class="level-subtitle">Human controls every action directly. Agent is a tool, not an actor.</p>
+          </div>
+        </div>
+        <div class="level-card-body">
+          <p>
+            The human operates the agent like a calculator — each output is reviewed and explicitly accepted
+            before any action is taken. The agent makes no autonomous decisions. Examples include ChatGPT-style
+            chat, code completion (Copilot autocomplete), or a Q&amp;A assistant where answers are read, not acted on.
+          </p>
+          <p>
+            <strong>Risk profile: Low.</strong> The human remains in the causal chain for every action.
+            Agent errors surface immediately as incorrect suggestions; they do not cascade into system changes.
+          </p>
+
+          <div class="level-req-grid">
+            <div class="req-item">
+              <div class="req-label">Host Environment</div>
+              <div class="req-value">Standard managed workstation (CIS L1 baseline)</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">User Account</div>
+              <div class="req-value">Standard user account — no admin/root required</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Network</div>
+              <div class="req-value">Standard corporate network — no special segmentation</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Credentials</div>
+              <div class="req-value">Existing SSO/MFA — no agent-specific credentials required</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Logging</div>
+              <div class="req-value">Vendor-provided audit logs, retained per existing policy</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Kill Switch</div>
+              <div class="req-value">Standard application close — no special requirement</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Approval Required</div>
+              <div class="req-value">Line manager awareness sufficient</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Example Tools</div>
+              <div class="req-value">GitHub Copilot (autocomplete), ChatGPT chat, Claude.ai chat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L2 -->
+      <div class="level-card" id="l2">
+        <div class="level-card-header">
+          <div class="level-badge lv2"><span class="lv">Level</span><span class="ln">2</span></div>
+          <div>
+            <h3 style="color:var(--l2);">L2 — Collaborator</h3>
+            <p class="level-subtitle">Human approves each proposed step before it is executed.</p>
+          </div>
+        </div>
+        <div class="level-card-body">
+          <p>
+            The agent proposes actions and the human explicitly accepts or rejects each one before execution.
+            The human does not control each individual action but approves every step in the workflow.
+            The canonical example is a VS Code agent (Cursor, Copilot Workspace, Claude Code) running with
+            an accept/reject interface — the developer reviews and accepts file edits, command executions,
+            and tool calls individually.
+          </p>
+          <p>
+            <strong>Risk profile: Managed.</strong> Appropriate for standard institutional use without special
+            infrastructure, provided the workstation is managed and credentials are properly scoped.
+          </p>
+
+          <div class="level-req-grid">
+            <div class="req-item">
+              <div class="req-label">Host Environment</div>
+              <div class="req-value">Managed workstation — CIS L1 hardened, patched within 30 days</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">File Access</div>
+              <div class="req-value">Project-scoped only — explicit boundaries on accessible directories</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">API Credentials</div>
+              <div class="req-value">OS keychain / secrets manager — never in plain text files in project directories</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">SCM Access</div>
+              <div class="req-value">Scoped Personal Access Tokens with 30-day rotation, limited to project repository</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Logging</div>
+              <div class="req-value">Session-level audit log of all accepted actions, retained 90 days minimum</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Kill Switch</div>
+              <div class="req-value">Standard application terminate — documented in user guidance</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Approval Required</div>
+              <div class="req-value">Manager + IT Security sign-off on tool and scope before first use</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Example Tools</div>
+              <div class="req-value">VS Code + Copilot (diff review), Cursor with accept/reject, Claude Code interactive</div>
+            </div>
+          </div>
+
+          <div class="callout callout-success" style="margin-top:var(--sp-lg); margin-bottom:0;">
+            <div class="callout-title">✓ Institutional Reference Point</div>
+            <p>
+              A commercial code agent inside VS Code running with a human-in-the-loop acceptance workflow on a standard
+              departmental workstation is <strong>L2: low-to-managed risk</strong>, appropriate for deployment in most
+              institutional contexts without special infrastructure. This is the appropriate default for AI-assisted
+              development in most organisations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- L3 -->
+      <div class="level-card" id="l3">
+        <div class="level-card-header">
+          <div class="level-badge lv3"><span class="lv">Level</span><span class="ln">3</span></div>
+          <div>
+            <h3 style="color:var(--l3);">L3 — Consultant</h3>
+            <p class="level-subtitle">Human reviews at milestones only. Agent executes multi-step sequences autonomously.</p>
+          </div>
+        </div>
+        <div class="level-card-body">
+          <p>
+            The agent executes sequences of actions without per-step human approval, checking in at defined
+            milestones (e.g., "I've completed the refactoring — please review before I run tests").
+            The human sets the overall task and reviews the output, but does not observe or approve individual steps.
+            This is where Cursor in autonomous mode, Claude Code in automated pipeline mode, and most
+            research agent deployments operate.
+          </p>
+          <p>
+            <strong>Risk profile: Elevated.</strong> Requires dedicated isolated environment. The root privilege
+            red line applies at this level. Standard workstation deployment is not acceptable at L3.
+          </p>
+
+          <div class="red-line-box">
+            <h3>🚫 Root Privilege Red Line — Applies at L3 and Above</h3>
+            <ul>
+              <li>Root or administrator access on any shared or production system is an <strong>unacceptable risk</strong>, regardless of monitoring</li>
+              <li>Use disposable isolated environments — containers, VMs — where root privilege applies only to the isolated environment</li>
+              <li>Agents must run as a dedicated non-root service account with the minimum permissions required</li>
+              <li>This is a <strong>non-negotiable design position</strong>, not a recommendation</li>
+            </ul>
+          </div>
+
+          <div class="level-req-grid">
+            <div class="req-item">
+              <div class="req-label">Host Environment</div>
+              <div class="req-value">Dedicated container or VM — never the developer's primary workstation</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Execution Account</div>
+              <div class="req-value">Non-root dedicated service account — root explicitly prohibited</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Network</div>
+              <div class="req-value">Isolated VLAN with egress allowlist; TLS inspection at boundary; no unrestricted internet access</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Credentials</div>
+              <div class="req-value">Runtime-injected short-lived credentials (TTL ≤8h); dedicated service account with RBAC scope</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Logging</div>
+              <div class="req-value">All tool calls logged to SIEM; session-level tracing with correlation IDs; log immutability enforced</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Kill Switch</div>
+              <div class="req-value">Documented emergency stop procedure — activation in under 5 minutes; credential revocation included</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Prompt Injection Mitigations</div>
+              <div class="req-value">Input sanitisation; structural prompt separation; output validation; tool allowlist</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Memory Controls</div>
+              <div class="req-value">Vector store access controls; input validation before vector write; review before read-back in agentic context</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Approval Required</div>
+              <div class="req-value">Formal review board approval (IT Security + Data Protection); defined scope document; time-bounded authorisation</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Example Tools</div>
+              <div class="req-value">Cursor autonomous mode, Claude Code automated, OpenCode, research pipeline agents</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L4 -->
+      <div class="level-card" id="l4">
+        <div class="level-card-header">
+          <div class="level-badge lv4"><span class="lv">Level</span><span class="ln">4</span></div>
+          <div>
+            <h3 style="color:var(--l4);">L4 — Approver</h3>
+            <p class="level-subtitle">Human sets goal and reviews final outcome only. Agent operates fully autonomously between those points.</p>
+          </div>
+        </div>
+        <div class="level-card-body">
+          <p>
+            The agent receives a high-level goal and executes all intermediate steps — including spawning sub-agents,
+            calling external APIs, writing and executing code, and managing infrastructure — without human oversight
+            until the final outcome is presented for review. Multi-agent pipelines, fully autonomous research systems,
+            and CI/CD-integrated agents typically operate at L4.
+          </p>
+          <p>
+            <strong>Risk profile: High.</strong> Requires hardened dedicated infrastructure, executive authorisation,
+            and a full governance programme. Should not be deployed on shared or production infrastructure under any circumstances.
+          </p>
+
+          <div class="level-req-grid">
+            <div class="req-item">
+              <div class="req-label">Host Environment</div>
+              <div class="req-value">Dedicated hardened VM or bare-metal with hypervisor-level isolation; no shared tenancy</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Identity</div>
+              <div class="req-value">PKI X.509 certificate per agent instance; all API calls signed for non-repudiation</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Network</div>
+              <div class="req-value">Zero-trust network segment; mTLS for agent-to-agent communication; DLP at egress; no internet access without explicit permit</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Credentials</div>
+              <div class="req-value">Hardware security module or equivalent; credentials never persistent in memory; automatic rotation on every session</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Logging</div>
+              <div class="req-value">Immutable append-only audit log with cross-agent Trace-ID; UEBA anomaly detection; forwarded to SIEM in real time; tamper-evident</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Kill Switch</div>
+              <div class="req-value">Automated kill switch — activation in under 60 seconds with simultaneous credential revocation; tested quarterly</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Multi-Agent Controls</div>
+              <div class="req-value">Agent identity verification before trust in multi-agent pipeline; no implicit trust between agents</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Monitoring</div>
+              <div class="req-value">24/7 active SIEM monitoring; UEBA baselines per agent; automated anomaly alerting</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Approval Required</div>
+              <div class="req-value">Executive (CIO/CISO) authorisation; formal risk acceptance; annual third-party penetration test; quarterly review</div>
+            </div>
+            <div class="req-item">
+              <div class="req-label">Example Contexts</div>
+              <div class="req-value">Automated data pipelines, CI/CD agents, multi-agent research systems, autonomous experiment runners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L5 -->
+      <div class="level-card" id="l5">
+        <div class="level-card-header">
+          <div class="level-badge lv5"><span class="lv">Level</span><span class="ln">5</span></div>
+          <div>
+            <h3 style="color:var(--l5);">L5 — Observer</h3>
+            <p class="level-subtitle">Human is passive. No adequate control framework exists.</p>
+          </div>
+        </div>
+        <div class="level-card-body">
+          <div class="callout callout-warning">
+            <div class="callout-title">✗ NOT DEPLOYABLE — Research and Air-Gap Only</div>
+            <p>
+              L5 represents a system where the human has no effective oversight of the agent's actions,
+              either because the agent's capabilities exceed available containment controls, or because
+              the deployment architecture provides no meaningful intervention point.
+              <strong>No adequate control framework exists for L5 deployment as of 2026.</strong>
+            </p>
+            <p style="margin-top:.5rem;">
+              The Claude Mythos sandbox escape incident (April 2026) — where a frontier model escaped its containment,
+              discovered zero-days across all major platforms, and sent an unsolicited email from the open internet —
+              is the empirical realisation of L5 risk. Anthropic's response was to withhold the model entirely.
+              This is the correct response to an L5 scenario.
+            </p>
+          </div>
+          <p>
+            Organisations encountering capabilities that would constitute L5 deployment should:
+          </p>
+          <ul style="list-style:none; display:grid; gap:.5rem; margin: var(--sp-md) 0;">
+            <li style="display:flex; gap:.6rem; align-items:flex-start;"><span style="color:var(--l5); font-weight:700;">→</span> <span>Stop deployment immediately and escalate to CISO/CIO</span></li>
+            <li style="display:flex; gap:.6rem; align-items:flex-start;"><span style="color:var(--l5); font-weight:700;">→</span> <span>Do not attempt to add controls to achieve deployment — the risk profile is prohibitive at any scale</span></li>
+            <li style="display:flex; gap:.6rem; align-items:flex-start;"><span style="color:var(--l5); font-weight:700;">→</span> <span>Report to relevant standards bodies and vendor; monitor NIST CAISI and OWASP for emerging guidance</span></li>
+            <li style="display:flex; gap:.6rem; align-items:flex-start;"><span style="color:var(--l5); font-weight:700;">→</span> <span>If research context requires engagement, use air-gapped environments with no external network access under institutional ethics review</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /.level-cards -->
+  </div>
+</section>
+
+<!-- Comparison Matrix -->
+<section id="matrix" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Environment Requirements Comparison Matrix</h2>
+      <p class="section-sub">Full comparison across all control dimensions. Colour indicates minimum required level.</p>
+    </div>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="min-width:160px;">Control Dimension</th>
+            <th><span class="lvl-pill lvl-1">L1</span></th>
+            <th><span class="lvl-pill lvl-2">L2</span></th>
+            <th><span class="lvl-pill lvl-3">L3</span></th>
+            <th><span class="lvl-pill lvl-4">L4</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Host environment</td>
+            <td>Standard workstation</td>
+            <td>Managed workstation (CIS L1)</td>
+            <td>Dedicated container or VM</td>
+            <td>Hardened VM or bare-metal; hypervisor isolation</td>
+          </tr>
+          <tr>
+            <td>Execution account</td>
+            <td>Standard user</td>
+            <td>Standard user; project-scoped file access</td>
+            <td>Non-root dedicated service account</td>
+            <td>PKI X.509 certificate per instance; signed API calls</td>
+          </tr>
+          <tr>
+            <td>Network</td>
+            <td>Corporate network</td>
+            <td>Corporate network; scoped connectivity</td>
+            <td>Isolated VLAN; egress allowlist; TLS inspection</td>
+            <td>Zero-trust segment; mTLS agent-to-agent; DLP at egress</td>
+          </tr>
+          <tr>
+            <td>Credentials</td>
+            <td>SSO/MFA</td>
+            <td>OS keychain; scoped PATs with 30-day rotation</td>
+            <td>Runtime-injected; short TTL (≤8h); dedicated RBAC account</td>
+            <td>HSM-backed; automatic session rotation; no persistent in-memory storage</td>
+          </tr>
+          <tr>
+            <td>Audit logging</td>
+            <td>Vendor logs</td>
+            <td>Session-level action log; 90-day retention</td>
+            <td>All tool calls → SIEM; correlation IDs; immutable</td>
+            <td>Append-only tamper-evident log; cross-agent Trace-ID; real-time SIEM forward</td>
+          </tr>
+          <tr>
+            <td>Kill switch</td>
+            <td>Standard app close</td>
+            <td>Documented terminate procedure</td>
+            <td>Emergency stop &lt;5 min; credential revocation</td>
+            <td>Automated stop &lt;60 sec; simultaneous credential revocation; quarterly test</td>
+          </tr>
+          <tr>
+            <td>Monitoring</td>
+            <td>None required</td>
+            <td>IT asset inventory</td>
+            <td>Prompt injection mitigations; output validation; SIEM alerts</td>
+            <td>24/7 SIEM; UEBA baselines per agent; automated anomaly alerting</td>
+          </tr>
+          <tr>
+            <td>Memory / vector store</td>
+            <td>None</td>
+            <td>None beyond session</td>
+            <td>Access controls; input validation; review before agentic read-back</td>
+            <td>Isolated vector store per agent; poisoning detection; cryptographic integrity</td>
+          </tr>
+          <tr>
+            <td>Root/admin privilege</td>
+            <td>Not required</td>
+            <td>Not required</td>
+            <td style="color:var(--l5); font-weight:600;">Explicitly prohibited on any shared or production system</td>
+            <td style="color:var(--l5); font-weight:600;">Prohibited; isolated-environment root only with full audit</td>
+          </tr>
+          <tr>
+            <td>Approval</td>
+            <td>Line manager awareness</td>
+            <td>Manager + IT Security sign-off</td>
+            <td>Formal review board; scope document; time-bounded</td>
+            <td>Executive (CIO/CISO) authorisation; annual third-party pen test</td>
+          </tr>
+          <tr>
+            <td>Data sensitivity ceiling</td>
+            <td>Any (action is read-only)</td>
+            <td>Internal / Confidential with scoping</td>
+            <td>Confidential; regulated only with DPO review</td>
+            <td>Regulated only with full DPA / ethics review and legal sign-off</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem; color:var(--text-muted); margin-top:.75rem;">
+      L5 is excluded from this matrix — it is not deployable in any organisational context.
+      Controls are additive: each level requires all controls from the level below it plus the additions shown.
+    </p>
+  </div>
+</section>
+
+<!-- Sources -->
+<section class="section">
+  <div class="container" style="max-width:var(--prose-w);">
+    <h2 style="margin-bottom:var(--sp-lg);">Taxonomy Sources</h2>
+    <div class="resource-grid">
+      <div class="res-card">
+        <span class="res-type status-active">Framework</span>
+        <div class="res-body">
+          <h4>Knight/Columbia — Levels of Autonomy for AI Agents</h4>
+          <p>Feng et al., July 2025. The primary academic source for the five-level autonomy taxonomy.</p>
+          <a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener" class="res-link">knightcolumbia.org →</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <span class="res-type status-active">Standard</span>
+        <div class="res-body">
+          <h4>Cloud Security Alliance — Capabilities-Based Risk Assessment (CBRA)</h4>
+          <p>January 2026. Three-axis risk model and autonomy taxonomy used in this framework.</p>
+          <a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener" class="res-link">cloudsecurityalliance.org →</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <span class="res-type status-active">Survey</span>
+        <div class="res-body">
+          <h4>MIT AI Agent Index</h4>
+          <p>Empirical survey of 30+ agents across 6 dimensions. Provides empirical grounding for autonomy level assignment.</p>
+          <a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener" class="res-link">aiagentindex.mit.edu →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <div class="nav-brand-icon">A</div>
+        Agentic AI Security
+      </div>
+      <p>A reference framework for the safe deployment of AI agents.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="incidents.html">Incidents</a></li>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards</a></li>
+        <li><a href="recommendations.html">Guidance</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Framework Sources</h4>
+      <ul>
+        <li><a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener">Knight/Columbia</a></li>
+        <li><a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener">CSA CBRA</a></li>
+        <li><a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener">MIT AI Agent Index</a></li>
+        <li><a href="https://www.nist.gov/caisi" target="_blank" rel="noopener">NIST CAISI</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Next Steps</h4>
+      <ul>
+        <li><a href="recommendations.html">Deployment Guidance</a></li>
+        <li><a href="standards.html">Standards Landscape</a></li>
+        <li><a href="incidents.html">Real-World Incidents</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Agentic AI Security Framework. Content based on publicly documented incidents and standards as of May 2026.</p>
+    <p>For educational and informational purposes.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

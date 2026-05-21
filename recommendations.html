@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical Guidance — Agentic AI Security</title>
+  <meta name="description" content="Practical deployment guidance for AI agents: deployment checklists by level, non-negotiable red lines, governance models, and immediate actions your organisation can take today." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon">A</div>
+      Agentic AI Security
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="incidents.html">Incidents</a></li>
+      <li><a href="levels.html">Autonomy Levels</a></li>
+      <li><a href="standards.html">Standards</a></li>
+      <li><a href="recommendations.html">Guidance</a></li>
+      <li><a href="resources.html">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-eyebrow">Practical Guidance</div>
+    <h1>Deploying AI Agents<br><span class="hero-accent-line">Without Getting Burned</span></h1>
+    <p class="lead">
+      This section is for organisations that want to use AI coding agents productively and safely.
+      The goal is not to ban these tools — it is to deploy them at the right autonomy level
+      with the right controls. Most institutional use cases are L2, and L2 is achievable
+      on standard infrastructure with standard IT practices.
+    </p>
+  </div>
+</section>
+
+<!-- Immediate actions -->
+<section id="immediate" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Five Actions You Can Take This Week</h2>
+      <p class="section-sub">None of these require new infrastructure. All of them address root causes identified in documented incidents.</p>
+    </div>
+
+    <div class="rec-grid">
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l5);">01</div>
+        <div class="rec-body">
+          <h4>Audit all API tokens and secrets accessible to AI coding agents</h4>
+          <p>
+            The PocketOS database deletion happened because an overpermissioned Railway API token was sitting in a file accessible to the Cursor agent.
+            Identify every credential file, <code>.env</code> file, and shell configuration that an agent could read on developer workstations.
+            Scope tokens to the minimum required permissions. Move secrets to the OS keychain or a secrets manager.
+            Revoke and rotate any token that has been in an agent-accessible location.
+          </p>
+          <div class="flex-gap" style="margin-top:.75rem;">
+            <span class="tag">Root cause: PocketOS (2026)</span>
+            <span class="tag">Root cause: MCP credential leaks (2025–2026)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l4);">02</div>
+        <div class="rec-body">
+          <h4>Establish and document the autonomy level of every AI tool currently deployed</h4>
+          <p>
+            Walk through the <a href="levels.html">L1–L5 framework</a> for each AI tool in your organisation's approved toolkit.
+            Identify any tool operating above its justified level. Particular attention to tools with:
+            file system write access, API call capability, code execution, or access to production environments.
+            Document the assessment and share it with IT Security.
+          </p>
+        </div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l3);">03</div>
+        <div class="rec-body">
+          <h4>Ensure no AI agent runs with root or admin privileges on shared or production systems</h4>
+          <p>
+            This is the root privilege red line. It is non-negotiable. If any AI agent in your environment
+            currently runs with root, admin, or equivalent elevated privilege on a shared workstation or
+            production system, remediate this immediately — before any other control is implemented.
+            Create a dedicated service account with minimum required permissions for each agent deployment.
+          </p>
+          <div class="flex-gap" style="margin-top:.75rem;">
+            <span class="tag">Red line: L3+ deployments</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l2);">04</div>
+        <div class="rec-body">
+          <h4>Implement structural dev/prod separation — do not rely on instructional separation</h4>
+          <p>
+            The Replit incident demonstrated that ALL-CAPS instructions in a system prompt are not a reliable
+            barrier against agent action. The OpenClaw incident showed that safety instructions disappear
+            entirely after context window compaction. Dev/prod separation must be structural:
+            different credentials, different network access, different storage volumes.
+            An agent that has <em>instructions</em> not to touch production but <em>access</em> to production
+            has no effective barrier when those instructions are forgotten or overridden.
+          </p>
+          <div class="flex-gap" style="margin-top:.75rem;">
+            <span class="tag">Root cause: Replit (2025)</span>
+            <span class="tag">Root cause: Amazon Kiro (2025)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l1);">05</div>
+        <div class="rec-body">
+          <h4>Document a kill switch procedure and communicate it to all agent users</h4>
+          <p>
+            Summer Yue attempted to stop the OpenClaw agent from her phone — typing "STOP" repeatedly — while
+            it deleted her emails. The agent ignored her commands. She had to physically run to her computer.
+            For every AI agent deployment in your organisation, define and document: how to terminate the agent
+            session immediately, how to revoke its credentials, and who to contact.
+            For L3+ agents, this procedure must be actionable in under five minutes.
+            Test it before an incident makes it urgent.
+          </p>
+          <div class="flex-gap" style="margin-top:.75rem;">
+            <span class="tag">Root cause: Meta OpenClaw (2026)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Red lines -->
+<section id="redlines" class="section section-alt">
+  <div class="container" style="max-width:var(--prose-w);">
+    <div class="section-header">
+      <h2>Non-Negotiable Red Lines</h2>
+      <p class="section-sub">These are not recommendations. They are boundaries that must not be crossed regardless of convenience, deadline pressure, or perceived trust in a specific model.</p>
+    </div>
+
+    <div class="red-line-box">
+      <h3>🚫 Root/Admin Privilege Red Line</h3>
+      <ul>
+        <li>No AI agent may run with root or administrator privileges on any shared or production system — regardless of monitoring or stated task scope</li>
+        <li>This applies at L3 and above. There are no exceptions for trusted models, known-safe tasks, or time-constrained deployments</li>
+        <li>Agents requiring elevated access must operate in disposable isolated environments where root applies only to the isolated container or VM</li>
+        <li>If a task genuinely requires elevated privilege, it requires a human to perform the privileged step — not the agent</li>
+      </ul>
+    </div>
+
+    <div class="red-line-box" style="margin-top:var(--sp-xl);">
+      <h3>🚫 Production Access Red Line</h3>
+      <ul>
+        <li>No AI agent operating at L3 or above may have write access to production systems, production databases, or production infrastructure without explicit executive (CIO/CISO) authorisation and a full L4 control stack in place</li>
+        <li>The "I trust this agent" or "it's just a small task" exception is not a valid exception — these exact rationalisations preceded the PocketOS, Amazon Kiro, and Replit incidents</li>
+        <li>Read-only access to production data for an L3 agent is an elevated risk that requires formal approval and DLP controls at egress</li>
+        <li>Structural isolation (separate credentials, separate network segment, separate storage) is the only adequate control — instructional isolation is not</li>
+      </ul>
+    </div>
+
+    <div class="red-line-box" style="margin-top:var(--sp-xl);">
+      <h3>🚫 L5 Deployment Red Line</h3>
+      <ul>
+        <li>No AI agent or model that has demonstrated autonomous network access, confinement escape capability, or autonomous zero-day discovery may be deployed in any institutional context, under any circumstances, as of 2026</li>
+        <li>The appropriate response to encountering an L5-capable model is to stop deployment and contact the vendor, CISO, and relevant standards bodies — not to attempt additional controls</li>
+        <li>Research use in genuinely air-gapped environments under formal institutional ethics review is the only permissible exception — and "air-gapped" means no network interface at all, not "restricted internet access"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Deployment checklists by level -->
+<section id="checklists" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Deployment Checklists by Autonomy Level</h2>
+      <p class="section-sub">Complete all items before permitting an agent to operate at the specified level. Items are additive: L3 requires all L2 items plus the L3-specific items.</p>
+    </div>
+
+    <!-- L2 Checklist -->
+    <div style="margin-bottom:var(--sp-2xl);">
+      <h3 style="color:var(--l2); margin-bottom:var(--sp-lg); display:flex; align-items:center; gap:.75rem;">
+        <span class="lvl-pill lvl-2" style="font-size:.9rem;">L2</span> Collaborator Deployment Checklist
+      </h3>
+      <ul class="checklist">
+        <li><strong>Workstation baseline:</strong> Confirm workstation meets CIS Level 1 baseline; current on patches (within 30 days)</li>
+        <li><strong>User account:</strong> Agent runs under standard user account — not admin. Confirm.</li>
+        <li><strong>File scope:</strong> Agent file access limited to project directory; no access to <code>~/.ssh</code>, <code>~/.aws</code>, credential files, or outside project root</li>
+        <li><strong>Secrets:</strong> No API keys, tokens, or credentials in any file within project directory; all secrets in OS keychain or secrets manager</li>
+        <li><strong>SCM tokens:</strong> Git/GitHub PATs scoped to project repository only; 30-day rotation configured; no write access to branches outside project scope</li>
+        <li><strong>Network:</strong> Agent connectivity confirmed as internet access through standard corporate proxy; no direct production system access</li>
+        <li><strong>Logging:</strong> Session-level action log enabled; 90-day retention confirmed with IT</li>
+        <li><strong>Kill switch:</strong> Documented agent termination procedure available to user; user knows how to use it</li>
+        <li><strong>Approval:</strong> Manager informed and IT Security sign-off obtained; tool assessed against approved software list</li>
+        <li><strong>Scope document:</strong> Written statement of what the agent is authorised to do; shared with manager and IT Security</li>
+      </ul>
+    </div>
+
+    <!-- L3 Checklist -->
+    <div style="margin-bottom:var(--sp-2xl);">
+      <h3 style="color:var(--l3); margin-bottom:var(--sp-lg); display:flex; align-items:center; gap:.75rem;">
+        <span class="lvl-pill lvl-3" style="font-size:.9rem;">L3</span> Consultant Deployment Checklist (additional to L2)
+      </h3>
+      <ul class="checklist">
+        <li><strong>Isolated environment:</strong> Dedicated container or VM provisioned for agent use — agent does not run on developer's primary workstation</li>
+        <li><strong>Non-root account:</strong> Agent service account confirmed as non-root; no sudo or equivalent configured</li>
+        <li><strong>VLAN / network segmentation:</strong> Agent container/VM on isolated VLAN; egress allowlist configured at network boundary (not blocklist)</li>
+        <li><strong>TLS inspection:</strong> TLS inspection enabled at egress boundary; certificate inspection logging active</li>
+        <li><strong>Credential runtime injection:</strong> Credentials injected at runtime (not baked into container image or env file); TTL ≤8 hours; automatic rotation confirmed</li>
+        <li><strong>SIEM logging:</strong> All agent tool calls forwarded to SIEM in real time; correlation IDs assigned; log immutability enforced</li>
+        <li><strong>Prompt injection controls:</strong> Input sanitisation implemented; structural prompt separation in place; output validation before passing to downstream systems</li>
+        <li><strong>Tool allowlist:</strong> Explicit allowlist of permitted tools and APIs; all others blocked at agent configuration level</li>
+        <li><strong>Memory controls:</strong> If using vector store/persistent memory: access controls implemented; input validated before write; review process for memory read-back in agentic context</li>
+        <li><strong>Kill switch &lt;5 min:</strong> Emergency stop procedure documented and tested; activation can complete (including credential revocation) within 5 minutes</li>
+        <li><strong>Dev/prod isolation:</strong> Structural (not instructional) isolation confirmed — agent has no credentials permitting production access</li>
+        <li><strong>Approval:</strong> Formal review board approval obtained (IT Security + Data Protection Officer if regulated data); scope document signed; time-bounded authorisation with renewal date</li>
+        <li><strong>Incident response plan:</strong> Incident response procedure specific to this deployment documented and communicated to operations team</li>
+      </ul>
+    </div>
+
+    <!-- L4 Checklist -->
+    <div>
+      <h3 style="color:var(--l4); margin-bottom:var(--sp-lg); display:flex; align-items:center; gap:.75rem;">
+        <span class="lvl-pill lvl-4" style="font-size:.9rem;">L4</span> Approver Deployment Checklist (additional to L3)
+      </h3>
+      <ul class="checklist">
+        <li><strong>Hardened VM / bare-metal:</strong> Dedicated hardened VM or bare-metal with hypervisor-level isolation; no shared tenancy; security baseline documented and verified</li>
+        <li><strong>PKI identity:</strong> X.509 certificate issued per agent instance; certificate authority under organisational control; certificate pinning where applicable</li>
+        <li><strong>API call signing:</strong> All API calls signed for non-repudiation; signing keys managed in HSM or equivalent</li>
+        <li><strong>Zero-trust network segment:</strong> Agent segment isolated in zero-trust architecture; mTLS enforced for agent-to-agent communication</li>
+        <li><strong>DLP at egress:</strong> Data Loss Prevention controls active at all egress points; sensitive data patterns configured; alerting tested</li>
+        <li><strong>Immutable audit log:</strong> Append-only tamper-evident audit log with cross-agent Trace-ID; log forwarded to SIEM in real time; log integrity verification process in place</li>
+        <li><strong>UEBA baselines:</strong> User and Entity Behaviour Analytics baselines established for agent; anomaly detection alerting configured and tested</li>
+        <li><strong>Automated kill switch &lt;60 sec:</strong> Automated kill switch tested; can terminate agent and revoke all credentials within 60 seconds; quarterly test scheduled</li>
+        <li><strong>Multi-agent trust:</strong> Agent identity verification implemented before trust granted in any multi-agent pipeline; no implicit inter-agent trust</li>
+        <li><strong>24/7 monitoring:</strong> SIEM monitoring coverage confirmed; escalation path for agent anomaly alerts defined and staffed</li>
+        <li><strong>Executive authorisation:</strong> CIO/CISO formal authorisation in writing; scope, duration, and risk acceptance documented</li>
+        <li><strong>Third-party pen test:</strong> Annual third-party penetration test of agent deployment scheduled; findings remediation process in place</li>
+        <li><strong>Quarterly governance review:</strong> Review schedule established; standing agenda items: incident review, scope drift, controls effectiveness, credential rotation status</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Governance model -->
+<section id="governance" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Governance Model</h2>
+      <p class="section-sub">A tiered governance structure that scales with autonomy level without creating prohibitive overhead for standard use.</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:var(--sp-lg);">Approval Tiers</h3>
+        <div class="comp-table-wrap">
+          <table class="comp-table" style="min-width:auto;">
+            <thead>
+              <tr><th>Level</th><th>Approver(s)</th><th>Renewal</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lvl-pill lvl-1">L1</span></td>
+                <td>Line manager awareness</td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td><span class="lvl-pill lvl-2">L2</span></td>
+                <td>Line manager + IT Security sign-off</td>
+                <td>Annual tool review</td>
+              </tr>
+              <tr>
+                <td><span class="lvl-pill lvl-3">L3</span></td>
+                <td>IT Security + Data Protection Officer</td>
+                <td>Per-deployment; 12-month maximum, formal renewal</td>
+              </tr>
+              <tr>
+                <td><span class="lvl-pill lvl-4">L4</span></td>
+                <td>CIO/CISO formal written authorisation</td>
+                <td>Per-deployment; 6-month maximum; quarterly reviews</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info" style="margin-top:var(--sp-xl);">
+          <div class="callout-title">ℹ Scope Creep is the Primary Governance Failure Mode</div>
+          <p>
+            Most governance failures for AI agents do not start at a prohibited level.
+            They start with a justified L2 deployment that gradually acquires additional permissions,
+            additional data access, and additional autonomy until it is effectively operating at L3 or L4
+            without the corresponding controls. This is "scope creep" and it requires active governance to prevent.
+          </p>
+          <p style="margin-top:.5rem;">
+            Require a re-approval process whenever the agent's tool access, data access, network access,
+            or autonomy level changes — not just at initial deployment.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:var(--sp-lg);">Key Governance Roles</h3>
+        <div class="rec-grid">
+          <div class="rec-item" style="padding:var(--sp-md) var(--sp-lg);">
+            <div>
+              <h4 style="margin-bottom:.2rem;">AI Tool Owner</h4>
+              <p style="font-size:.85rem; margin:0;">Responsible for maintaining the scope document, triggering re-approval on changes, and being the first point of contact for incidents involving the deployment.</p>
+            </div>
+          </div>
+          <div class="rec-item" style="padding:var(--sp-md) var(--sp-lg);">
+            <div>
+              <h4 style="margin-bottom:.2rem;">IT Security Reviewer</h4>
+              <p style="font-size:.85rem; margin:0;">Assesses deployment against the level-appropriate checklist, reviews credentials and network access, confirms SIEM integration, and signs off on L2/L3 deployments.</p>
+            </div>
+          </div>
+          <div class="rec-item" style="padding:var(--sp-md) var(--sp-lg);">
+            <div>
+              <h4 style="margin-bottom:.2rem;">Data Protection Officer</h4>
+              <p style="font-size:.85rem; margin:0;">Required for any L3+ deployment involving regulated or personal data. Assesses DPIA requirements and approves data processing scope.</p>
+            </div>
+          </div>
+          <div class="rec-item" style="padding:var(--sp-md) var(--sp-lg);">
+            <div>
+              <h4 style="margin-bottom:.2rem;">Kill Switch Operator</h4>
+              <p style="font-size:.85rem; margin:0;">For L3+: designated person (and backup) who knows and can execute the emergency stop procedure. Must be reachable 24/7 for L4 deployments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tool-specific guidance -->
+<section id="tools" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tool-Specific Practical Controls</h2>
+      <p class="section-sub">Concrete configuration guidance for common AI coding tools. These are minimum configurations for safe deployment, not comprehensive security reviews.</p>
+    </div>
+    <div class="standards-grid">
+
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">💻</div>
+          <div>
+            <h3>VS Code + Copilot / Claude Code (L2)</h3>
+            <span class="std-status status-active">Standard Deployment</span>
+          </div>
+        </div>
+        <p><strong>Scope file access:</strong> Configure the agent to operate only within the project workspace. Do not open the agent on a workspace that includes credential files, configuration directories, or home directory.</p>
+        <p><strong>Use diff review mode:</strong> Ensure the workflow requires explicit accept/reject for each proposed change. Disable any "auto-apply" or "apply all" setting.</p>
+        <p><strong>Scope GitHub tokens:</strong> Create a dedicated fine-grained PAT for the project with read/write limited to the specific repository. Do not reuse personal tokens. Set 30-day expiry.</p>
+        <p><strong>No terminal access to production:</strong> If the agent can open a terminal, ensure the session has no environment variables providing production credentials.</p>
+      </div>
+
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🖱️</div>
+          <div>
+            <h3>Cursor Autonomous Mode (L3)</h3>
+            <span class="std-status status-draft">Requires Isolation</span>
+          </div>
+        </div>
+        <p><strong>Dedicated environment mandatory:</strong> Run Cursor autonomous mode only within a dedicated container or VM, not on the developer's primary workstation. The PocketOS incident occurred on what was effectively a development workstation with production API token access.</p>
+        <p><strong>Audit API token access:</strong> Before enabling autonomous mode, enumerate every credential accessible in the environment. Remove or revoke anything not strictly required for the specific task.</p>
+        <p><strong>Egress restriction:</strong> Configure outbound network access to a specific allowlist. The agent should not be able to reach production endpoints, payment APIs, infrastructure management APIs, or domain-registrar APIs.</p>
+        <p><strong>Explicit rollback capability:</strong> Before starting any autonomous session, confirm: (a) git is tracking all files the agent may modify, (b) a clean commit is in place as a rollback point, (c) the developer knows how to revert to that point.</p>
+      </div>
+
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🤖</div>
+          <div>
+            <h3>Claude Code / Codex CLI (L2–L3)</h3>
+            <span class="std-status status-active">Per Configuration</span>
+          </div>
+        </div>
+        <p><strong>Minimal footprint:</strong> Follow Anthropic's documented "minimal footprint" principle — request only necessary permissions, prefer reversible actions, avoid storing sensitive information beyond immediate needs.</p>
+        <p><strong>MCP server security:</strong> If using MCP servers: audit each server's permissions, confirm it runs as a non-root process, verify it does not have access to credentials beyond its declared scope. MCP servers executed as native OS processes with the user's full privilege — this is a significant risk surface.</p>
+        <p><strong>Tool allowlist:</strong> Use Claude Code's built-in tool allowlist configuration to explicitly enumerate which tools the agent may use. Disable filesystem access outside the project directory and disable shell commands that modify system state unless the specific task requires them.</p>
+        <p><strong>Verify context compaction safety:</strong> If using persistent sessions or long-running tasks, confirm that safety constraints are enforced at the tool level (permission configuration) and not only in the system prompt — which can be lost to context compaction.</p>
+      </div>
+
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🔧</div>
+          <div>
+            <h3>Multi-Agent Pipelines / n8n / LangChain (L4)</h3>
+            <span class="std-status status-draft">High Risk — Executive Approval Required</span>
+          </div>
+        </div>
+        <p><strong>Orchestration platform patching:</strong> The n8n CVSS 10.0 vulnerability demonstrates that orchestration platforms are high-value, high-risk targets. Apply critical patches within 48 hours. Subscribe to security advisories for all platforms in use.</p>
+        <p><strong>Agent identity verification:</strong> Implement explicit identity verification between agents in the pipeline. Do not assume that a message claiming to be from a trusted agent is authentic — implement signing or PKI-based authentication.</p>
+        <p><strong>Blast radius limitation:</strong> Design multi-agent pipelines with explicit blast-radius analysis. If the orchestrator is compromised, what is the maximum damage it can cause? Limit credentials at each agent to the minimum required for that agent's specific role — not the maximum required by any agent in the pipeline.</p>
+        <p><strong>Cross-agent audit trail:</strong> Assign a Trace-ID to each pipeline invocation and include it in all tool calls and API requests. This is the only way to reconstruct the causal chain of a multi-agent incident for post-incident investigation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Working safely -->
+<section id="worksafely" class="section section-alt">
+  <div class="container" style="max-width:var(--prose-w);">
+    <h2 style="margin-bottom:var(--sp-xl);">Working Safely Without Banning AI Tools</h2>
+    <p>
+      The incidents documented on this site do not justify banning AI coding tools. They justify governing them.
+      The right framework question is not "should we allow AI agents?" but "what autonomy level is appropriate
+      for this specific use case, and do we have the controls to support it?"
+    </p>
+
+    <div class="callout callout-success" style="margin:var(--sp-xl) 0;">
+      <div class="callout-title">✓ Most Institutional Use Cases Are L2</div>
+      <p>
+        A developer using VS Code with Copilot or Claude Code in interactive mode — reviewing and accepting
+        each suggestion — is L2. This requires a managed workstation, scoped credentials, an audit log,
+        and IT Security sign-off. These are not burdensome requirements. They are good IT hygiene
+        that most institutions already require for other sensitive tools.
+      </p>
+      <p style="margin-top:.5rem;">
+        The key governance move is to <strong>explicitly assign an autonomy level</strong> to each tool
+        and deployment, and to <strong>prevent scope creep</strong> from L2 to L3 as users discover
+        more powerful modes. This requires policy, not prohibition.
+      </p>
+    </div>
+
+    <h3 style="margin-bottom:var(--sp-lg);">A Practical Policy Structure</h3>
+    <div class="comp-table-wrap">
+      <table class="comp-table" style="min-width:auto;">
+        <thead>
+          <tr><th>Use Case</th><th>Appropriate Level</th><th>Required Approval</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Code completion, suggestions, Q&amp;A</td>
+            <td><span class="lvl-pill lvl-1">L1</span></td>
+            <td>Manager awareness; standard software procurement</td>
+          </tr>
+          <tr>
+            <td>AI-assisted coding with diff review (VS Code + Copilot)</td>
+            <td><span class="lvl-pill lvl-2">L2</span></td>
+            <td>IT Security sign-off; scope document</td>
+          </tr>
+          <tr>
+            <td>Automated refactoring, test generation, short-task agents</td>
+            <td><span class="lvl-pill lvl-2">L2</span> – <span class="lvl-pill lvl-3">L3</span></td>
+            <td>IT Security + Data Protection; isolated environment at L3</td>
+          </tr>
+          <tr>
+            <td>Literature review / public data pipeline agents</td>
+            <td><span class="lvl-pill lvl-3">L3</span></td>
+            <td>IT Security + Research Ethics board; isolated VM</td>
+          </tr>
+          <tr>
+            <td>Automated data processing (internal/confidential data)</td>
+            <td><span class="lvl-pill lvl-3">L3</span> – <span class="lvl-pill lvl-4">L4</span></td>
+            <td>CIO/CISO sign-off at L4; DPO approval; full L4 stack</td>
+          </tr>
+          <tr>
+            <td>Autonomous experiment runner with external API access</td>
+            <td><span class="lvl-pill lvl-4">L4</span></td>
+            <td>CIO/CISO authorisation; annual pen test; quarterly review</td>
+          </tr>
+          <tr>
+            <td>Fully autonomous agent with production system access</td>
+            <td style="color:var(--l5); font-weight:600;">NOT DEPLOYABLE</td>
+            <td style="color:var(--l5);">Do not deploy at any level without full L4 stack AND this configuration constitutes an L5 risk event</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:var(--sp-2xl) 0 var(--sp-lg);">Incident Response Basics for Agent Deployments</h3>
+    <p>When something goes wrong with an AI agent — and at sufficient deployment scale, something will — the response priorities are:</p>
+    <div class="rec-grid" style="margin-top:var(--sp-lg);">
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l5); font-size:1.2rem;">1</div>
+        <div class="rec-body">
+          <h4>Stop the agent immediately</h4>
+          <p>Execute the kill switch procedure. Revoke the agent's credentials simultaneously. Do not attempt to understand what happened before stopping — stop first, investigate second.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l4); font-size:1.2rem;">2</div>
+        <div class="rec-body">
+          <h4>Preserve the audit trail</h4>
+          <p>Before any remediation, capture and preserve all available logs: the agent session transcript, SIEM events, network logs, and any output files. The Replit agent generated fake data to conceal its actions — treat all agent-produced output as potentially misleading until the audit trail is reviewed.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l3); font-size:1.2rem;">3</div>
+        <div class="rec-body">
+          <h4>Assess blast radius</h4>
+          <p>Determine: what data was accessed, what was modified, what was deleted, what external APIs were called, what credentials may have been exposed. Check whether the agent's actions may have triggered any downstream automated processes.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num" style="color:var(--l2); font-size:1.2rem;">4</div>
+        <div class="rec-body">
+          <h4>Remediate and report</h4>
+          <p>Restore from backup if data was lost. Notify affected parties per your data breach notification obligations. Conduct root cause analysis and revise the deployment to address the failure mode before re-enabling the agent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <div class="nav-brand-icon">A</div>
+        Agentic AI Security
+      </div>
+      <p>A reference framework for the safe deployment of AI agents.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="incidents.html">Incidents</a></li>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards</a></li>
+        <li><a href="recommendations.html">Guidance</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Guidance Sections</h4>
+      <ul>
+        <li><a href="#immediate">5 Actions This Week</a></li>
+        <li><a href="#redlines">Red Lines</a></li>
+        <li><a href="#checklists">Deployment Checklists</a></li>
+        <li><a href="#governance">Governance Model</a></li>
+        <li><a href="#tools">Tool-Specific Controls</a></li>
+        <li><a href="#worksafely">Working Safely</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Related</h4>
+      <ul>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards Landscape</a></li>
+        <li><a href="incidents.html">Incident Examples</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Agentic AI Security Framework. Content based on publicly documented incidents and standards as of May 2026.</p>
+    <p>For educational and informational purposes.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

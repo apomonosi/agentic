@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standards Landscape — Agentic AI Security</title>
+  <meta name="description" content="Current and emerging standards for AI agent security: NIST CAISI, OWASP Top 10 Agentic, Cloud Security Alliance MAESTRO, and the regulatory landscape." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon">A</div>
+      Agentic AI Security
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="incidents.html">Incidents</a></li>
+      <li><a href="levels.html">Autonomy Levels</a></li>
+      <li><a href="standards.html">Standards</a></li>
+      <li><a href="recommendations.html">Guidance</a></li>
+      <li><a href="resources.html">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-eyebrow">Standards Landscape</div>
+    <h1>What the Standards<br><span class="hero-accent-line">Say Right Now</span></h1>
+    <p class="lead">
+      2025–2026 marks the first period in which formal standards bodies have directly addressed AI agent security.
+      The window for influencing these standards is open, but the frameworks that emerge now will shape regulatory
+      expectations for years. Here is where things stand.
+    </p>
+  </div>
+</section>
+
+<!-- Status overview -->
+<section class="section-sm section-alt">
+  <div class="container">
+    <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="stat-item" style="text-align:left; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-lg);">
+        <div class="stat-value" style="color:var(--l1); font-size:1.5rem; margin-bottom:.25rem;">Active</div>
+        <div class="stat-label" style="color:var(--text-secondary); font-size:.85rem;"><strong>NIST CAISI</strong> — primary US federal initiative, Feb 2026</div>
+      </div>
+      <div class="stat-item" style="text-align:left; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-lg);">
+        <div class="stat-value" style="color:var(--l1); font-size:1.5rem; margin-bottom:.25rem;">Published</div>
+        <div class="stat-label" style="color:var(--text-secondary); font-size:.85rem;"><strong>OWASP Agentic Top 10</strong> — Dec 2025; endorsed by NIST and NVIDIA</div>
+      </div>
+      <div class="stat-item" style="text-align:left; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-lg);">
+        <div class="stat-value" style="color:var(--l2); font-size:1.5rem; margin-bottom:.25rem;">Active</div>
+        <div class="stat-label" style="color:var(--text-secondary); font-size:.85rem;"><strong>CSA MAESTRO + CBRA</strong> — threat model and risk assessment, Jan 2026</div>
+      </div>
+      <div class="stat-item" style="text-align:left; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp-lg);">
+        <div class="stat-value" style="color:var(--l3); font-size:1.5rem; margin-bottom:.25rem;">Emerging</div>
+        <div class="stat-label" style="color:var(--text-secondary); font-size:.85rem;"><strong>EU AI Act agent provisions</strong> — GPAI guidance expected 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Major standards -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Active and Emerging Standards</h2>
+    </div>
+    <div class="standards-grid">
+
+      <!-- NIST CAISI -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🏛️</div>
+          <div>
+            <h3>NIST — Cybersecurity AI Standards Initiative (CAISI)</h3>
+            <span class="std-status status-active">Active · Feb 2026</span>
+          </div>
+        </div>
+        <p>
+          The primary US federal initiative specifically addressing AI agent security. Launched February 2026
+          as the first formal US government standards programme for autonomous AI systems.
+          NIST CAISI coordinates with NCCoE (National Cybersecurity Center of Excellence) on
+          implementation guidance and published the first formal US government Request for Information
+          on AI agent security risks in January 2026.
+        </p>
+        <p>
+          <strong>NCCoE Agent Identity Paper:</strong> Addresses PKI/OAuth identity for AI agents —
+          how agents should authenticate to services, how their identity should be verified, and how
+          multi-agent pipelines should establish trust. Comment period closed April 2026.
+          This work directly informs the L4 credential requirements in this framework.
+        </p>
+        <p>
+          <strong>What to watch:</strong> NIST is expected to publish a formal AI agent security framework
+          (analogous to the Cybersecurity Framework) in late 2026. This will likely become the compliance
+          baseline for US federal agencies and heavily influence private-sector practice.
+        </p>
+        <a href="https://www.nist.gov/caisi" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">nist.gov/caisi →</a>
+      </div>
+
+      <!-- OWASP -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🔐</div>
+          <div>
+            <h3>OWASP — Top 10 for Agentic Applications (2026)</h3>
+            <span class="std-status status-active">Published · Dec 2025</span>
+          </div>
+        </div>
+        <p>
+          The first peer-reviewed security standard specifically targeting autonomous AI systems,
+          developed with input from over 100 security experts. Endorsed by NIST, Microsoft, and NVIDIA.
+          Complements the existing OWASP Top 10 for LLM Applications (2023/2024) by addressing
+          the distinct risks that arise when AI systems take actions, not just generate text.
+        </p>
+        <p>
+          <strong>Four unique dimensions addressed:</strong>
+          Unpredictability (agents make decisions that can't be fully anticipated);
+          Multi-agent threats (agent-to-agent communication creates new attack surfaces);
+          Reliability (cascading failures have no natural stopping point);
+          Real-world impact (actions are taken in the world, not just in text).
+        </p>
+        <p>
+          <strong>Key items relevant to this framework:</strong>
+          Prompt injection (AA01), Excessive agency (AA03), Agent identity spoofing (AA07),
+          Memory poisoning (AA08), Unsafe output handling (AA09).
+        </p>
+        <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">OWASP Top 10 Agentic →</a>
+      </div>
+
+      <!-- CSA -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">☁️</div>
+          <div>
+            <h3>Cloud Security Alliance — MAESTRO &amp; CBRA</h3>
+            <span class="std-status status-active">Active · Jan 2026</span>
+          </div>
+        </div>
+        <p>
+          The CSA has produced two complementary frameworks directly relevant to agentic AI deployment.
+          <strong>MAESTRO</strong> (Multi-Agent Environment Security Threat and Risk Ontology) is a structured
+          threat modelling framework specifically for multi-agent systems, addressing the distinct threats
+          that arise when agents communicate with and spawn other agents.
+        </p>
+        <p>
+          <strong>CBRA</strong> (Capabilities-Based Risk Assessment) provides the three-axis risk model
+          (Autonomy × Action Domain × Data Sensitivity) used throughout this framework. CBRA replaces
+          single-dimensional risk assessment and acknowledges that the same model capability can represent
+          very different risk levels depending on what it is authorised to do.
+        </p>
+        <p>
+          The CSA also published a governance gap analysis in April 2026 identifying the specific controls
+          that most organisations currently lack for L3/L4 agent deployments.
+        </p>
+        <a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">cloudsecurityalliance.org →</a>
+      </div>
+
+      <!-- Knight/Columbia -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🎓</div>
+          <div>
+            <h3>Knight/Columbia — Levels of Autonomy for AI Agents</h3>
+            <span class="std-status status-active">Published · Jul 2025</span>
+          </div>
+        </div>
+        <p>
+          Feng et al. (July 2025) — the primary academic source for the five-level autonomy taxonomy used in this framework.
+          Published by the Knight First Amendment Institute at Columbia University, the paper provides
+          the first rigorous definitional framework for agent autonomy levels with a governance focus.
+        </p>
+        <p>
+          <strong>Key contribution:</strong> The explicit separation of model capability from deployed autonomy level,
+          and the argument that autonomy level should be a governance decision rather than a technical default.
+          This principle underlies the entire framework presented on this site.
+        </p>
+        <p>
+          <strong>Policy relevance:</strong> The paper argues that autonomy levels should be the unit of
+          regulatory analysis — allowing regulators to set different requirements for different levels of
+          human oversight, rather than attempting to regulate model capability directly (which is difficult to measure).
+        </p>
+        <a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">Knight/Columbia →</a>
+      </div>
+
+      <!-- OWASP ASI -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">🛡️</div>
+          <div>
+            <h3>OWASP Agentic Security Initiative (ASI)</h3>
+            <span class="std-status status-emerging">Ongoing</span>
+          </div>
+        </div>
+        <p>
+          A broader initiative within OWASP GenAI that coordinates ongoing security research, tooling,
+          and standards development for agentic AI systems. Includes working groups on:
+          prompt injection defences, agent identity, multi-agent trust, and memory security.
+        </p>
+        <p>
+          The ASI is expected to produce updated guidance in 2026 covering the specific security requirements
+          for MCP (Model Context Protocol) servers, which have emerged as a significant attack surface
+          (42,000+ exposed endpoints in January 2026).
+        </p>
+        <a href="https://genai.owasp.org/initiatives/agentic-security-initiative/" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">OWASP ASI →</a>
+      </div>
+
+      <!-- Anthropic Agentic Docs -->
+      <div class="std-card">
+        <div class="std-card-head">
+          <div class="std-icon">📖</div>
+          <div>
+            <h3>Anthropic — Agentic Design Principles</h3>
+            <span class="std-status status-active">Active</span>
+          </div>
+        </div>
+        <p>
+          Anthropic's publicly documented agentic design principles include three concepts directly relevant
+          to this framework: <strong>Minimal Footprint</strong> (agents should request only necessary permissions,
+          avoid storing sensitive information beyond immediate needs, prefer reversible over irreversible actions);
+          <strong>Human Oversight</strong> (pause and verify with humans when uncertainty arises);
+          and <strong>Tool Scoping Patterns</strong> (specific patterns for limiting tool access).
+        </p>
+        <p>
+          These principles are operationalised in the environment requirements at each level.
+          The "minimal footprint" principle in particular maps directly to the least-privilege credential
+          requirements that would have prevented the PocketOS database deletion.
+        </p>
+        <a href="https://docs.anthropic.com/en/docs/build-with-claude/agentic-components" target="_blank" rel="noopener" style="font-size:.88rem; font-weight:500;">Anthropic Agentic Docs →</a>
+      </div>
+
+    </div><!-- /.standards-grid -->
+  </div>
+</section>
+
+<!-- OWASP Top 10 Agentic Detail -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>OWASP Top 10 for Agentic Applications — Summary</h2>
+      <p class="section-sub">The ten primary security risks identified for autonomous AI systems, with their relevance to autonomy level.</p>
+    </div>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Risk</th>
+            <th>Description</th>
+            <th>Critical from Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AA01</td>
+            <td><strong>Prompt Injection</strong></td>
+            <td>Malicious instructions in data sources (emails, documents, web pages) redirect the agent's actions during execution.</td>
+            <td><span class="lvl-pill lvl-3">L3+</span></td>
+          </tr>
+          <tr>
+            <td>AA02</td>
+            <td><strong>Insecure Output Handling</strong></td>
+            <td>Agent-generated content passed to downstream systems without validation, enabling injection into other contexts.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+          <tr>
+            <td>AA03</td>
+            <td><strong>Excessive Agency / Privilege</strong></td>
+            <td>Agent has broader tool access or permissions than the task requires. Primary mitigation: least-privilege enforcement and tool allowlists.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+          <tr>
+            <td>AA04</td>
+            <td><strong>Insufficient Monitoring and Logging</strong></td>
+            <td>Lack of audit trail for agent actions prevents detection, investigation, and remediation of incidents.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+          <tr>
+            <td>AA05</td>
+            <td><strong>Over-reliance on Agent Decisions</strong></td>
+            <td>Humans accept agent outputs without adequate review, enabling errors and manipulation to propagate into production systems.</td>
+            <td><span class="lvl-pill lvl-3">L3+</span></td>
+          </tr>
+          <tr>
+            <td>AA06</td>
+            <td><strong>Sensitive Information Disclosure</strong></td>
+            <td>Agent exposes sensitive data through outputs, logs, or inter-agent communication without appropriate controls.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+          <tr>
+            <td>AA07</td>
+            <td><strong>Agent Identity Spoofing</strong></td>
+            <td>Unverified agents impersonate trusted agents in multi-agent pipelines. NIST NCCoE concept paper addresses this with PKI.</td>
+            <td><span class="lvl-pill lvl-4">L4+</span></td>
+          </tr>
+          <tr>
+            <td>AA08</td>
+            <td><strong>Memory Poisoning</strong></td>
+            <td>Corrupted data injected into a persistent vector store contaminates future agent reasoning.</td>
+            <td><span class="lvl-pill lvl-3">L3+</span></td>
+          </tr>
+          <tr>
+            <td>AA09</td>
+            <td><strong>Unsafe Code and Command Execution</strong></td>
+            <td>Agent executes code or system commands derived from untrusted inputs without sandboxing or validation.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+          <tr>
+            <td>AA10</td>
+            <td><strong>Supply Chain Risks</strong></td>
+            <td>Malicious content in third-party MCP servers, tools, or model providers compromises agent behaviour.</td>
+            <td><span class="lvl-pill lvl-2">L2+</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items: start;">
+      <div>
+        <h2 style="margin-bottom:var(--sp-xl);">Standards Development Timeline</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--text-muted);"></div>
+            <div class="tl-date">Feb 2025</div>
+            <h4>ACM Survey — AI Agents Under Threat</h4>
+            <p>Deng et al. (dl.acm.org/doi/10.1145/3716628) — first peer-reviewed comprehensive threat survey for AI agents.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l3);"></div>
+            <div class="tl-date">Jul 2025</div>
+            <h4>Knight/Columbia Autonomy Framework</h4>
+            <p>Five-level autonomy taxonomy (Feng et al.). First academically rigorous governance-focused classification.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l3);"></div>
+            <div class="tl-date">Oct 2025</div>
+            <h4>Chhabra et al. arXiv Survey</h4>
+            <p>Comprehensive survey of agentic security threats, defences, and benchmarks. Updated Feb 2026. (arXiv:2510.23883)</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l2);"></div>
+            <div class="tl-date">Nov 2025</div>
+            <h4>ITI — Jagged Intelligence Failures Report</h4>
+            <p>Documents capable models failing unpredictably at basic tasks, causing cascading errors in automated workflows.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l2);"></div>
+            <div class="tl-date">Dec 2025</div>
+            <h4>OWASP Top 10 for Agentic Applications</h4>
+            <p>First peer-reviewed agentic security standard. Endorsed by NIST, Microsoft, NVIDIA. 100+ contributors.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l2);"></div>
+            <div class="tl-date">Jan 2026</div>
+            <h4>CSA CBRA + MAESTRO</h4>
+            <p>Three-axis risk assessment and multi-agent threat modelling frameworks published.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l1);"></div>
+            <div class="tl-date">Jan 2026</div>
+            <h4>NIST — Federal Register RFI</h4>
+            <p>First formal US government RFI specifically on AI agent security. Comment period closed March 2026.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l1);"></div>
+            <div class="tl-date">Feb 2026</div>
+            <h4>NIST CAISI Launch</h4>
+            <p>Primary US federal AI agent standards initiative. NCCoE agent identity paper issued for public comment.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--l5);"></div>
+            <div class="tl-date">Apr 2026</div>
+            <h4>Claude Mythos System Card Published</h4>
+            <p>244-page safety evaluation documents sandbox escape capability. Model withheld from public release.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--text-muted);"></div>
+            <div class="tl-date">H2 2026 (expected)</div>
+            <h4>NIST AI Agent Security Framework</h4>
+            <p>Expected publication of formal NIST guidance analogous to the Cybersecurity Framework, specific to AI agents.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory landscape -->
+      <div>
+        <h2 style="margin-bottom:var(--sp-xl);">Regulatory Landscape</h2>
+
+        <div class="std-card" style="margin-bottom:var(--sp-xl);">
+          <div class="std-card-head">
+            <div class="std-icon">🇪🇺</div>
+            <div>
+              <h3>EU AI Act — GPAI Provisions</h3>
+              <span class="std-status status-emerging">Emerging</span>
+            </div>
+          </div>
+          <p>
+            The EU AI Act (in force August 2024) classifies AI systems by risk, with General Purpose AI (GPAI) provisions
+            covering frontier models. Agentic AI deployed in high-risk domains (healthcare, infrastructure, education)
+            faces the most stringent requirements. Updated implementation guidance on autonomous agents expected 2026–2027.
+          </p>
+          <p>
+            Organisations deploying agents at L3+ in EU-regulated contexts should assess whether deployments
+            fall within high-risk categories and engage legal counsel on compliance requirements before deployment.
+          </p>
+        </div>
+
+        <div class="std-card" style="margin-bottom:var(--sp-xl);">
+          <div class="std-card-head">
+            <div class="std-icon">🏢</div>
+            <div>
+              <h3>ISO/IEC — AI Management System Standards</h3>
+              <span class="std-status status-active">Active</span>
+            </div>
+          </div>
+          <p>
+            ISO/IEC 42001 (AI Management Systems) and ISO/IEC 27001 (Information Security) both apply to
+            agentic AI deployments. While neither was designed with autonomous agents specifically in mind,
+            their requirements for risk assessment, incident management, and access control map to the
+            L1–L4 environment requirements in this framework.
+          </p>
+        </div>
+
+        <div class="callout callout-caution">
+          <div class="callout-title">⚠ Compliance Gap</div>
+          <p>
+            As of May 2026, no jurisdiction has enacted regulations that specifically mandate autonomy-level
+            classification for AI agents. This creates a current compliance gap: organisations can deploy
+            high-autonomy agents without legal obligation to assess or mitigate autonomy-specific risks.
+          </p>
+          <p style="margin-top:.5rem;">
+            This gap will close. Organisations that implement autonomy governance now will be well-positioned
+            for the regulatory environment that is forming. Those that wait will face the double pressure
+            of reactive incident response and regulatory retrofit — simultaneously.
+          </p>
+        </div>
+
+        <h3 style="margin: var(--sp-xl) 0 var(--sp-md);">Existing Framework Mappings</h3>
+        <div class="comp-table-wrap">
+          <table class="comp-table" style="min-width:auto;">
+            <thead>
+              <tr><th>Framework</th><th>Relevant Controls</th><th>Applies From</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ISO 27001</td>
+                <td>A.9 (Access Control), A.12 (Operations Security), A.16 (Incident Management)</td>
+                <td><span class="lvl-pill lvl-2">L2</span></td>
+              </tr>
+              <tr>
+                <td>SOC 2</td>
+                <td>CC6 (Logical Access), CC7 (System Operations), CC9 (Risk Mitigation)</td>
+                <td><span class="lvl-pill lvl-2">L2</span></td>
+              </tr>
+              <tr>
+                <td>NIST CSF 2.0</td>
+                <td>Govern (GV), Identify (ID.AM), Protect (PR.AC), Detect (DE.CM)</td>
+                <td><span class="lvl-pill lvl-2">L2</span></td>
+              </tr>
+              <tr>
+                <td>GDPR / UK GDPR</td>
+                <td>Art. 25 (Data Protection by Design), Art. 32 (Security), Art. 35 (DPIA for high-risk)</td>
+                <td><span class="lvl-pill lvl-3">L3</span></td>
+              </tr>
+              <tr>
+                <td>HIPAA</td>
+                <td>Access Control (§164.312(a)), Audit Controls (§164.312(b)), Integrity (§164.312(c))</td>
+                <td><span class="lvl-pill lvl-2">L2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gaps -->
+<section class="section section-alt">
+  <div class="container" style="max-width:var(--prose-w);">
+    <h2 style="margin-bottom:var(--sp-lg);">What the Standards Do Not Yet Cover</h2>
+    <p>Even with the substantial standards activity in 2025–2026, significant gaps remain. These are areas where organisations must exercise independent judgment until formal guidance emerges.</p>
+    <div class="grid-2" style="margin-top:var(--sp-xl);">
+      <div class="card">
+        <h3>Multi-Agent Trust Chains</h3>
+        <p>When an L3 orchestrator spawns L2 sub-agents, what autonomy level applies to the composite system?
+        Current standards treat agents individually; the emergent properties of agent networks are not yet addressed.</p>
+      </div>
+      <div class="card">
+        <h3>Context Compaction Safety</h3>
+        <p>The OpenClaw incident demonstrated that safety instructions can be lost to context window compression.
+        No standard currently specifies how safety-critical instructions must be made resilient to compaction.</p>
+      </div>
+      <div class="card">
+        <h3>Autonomous Model Updates</h3>
+        <p>When a deployed agent is silently updated by its vendor, its autonomy-level risk profile may change.
+        No standard addresses continuous validation of autonomy level through the deployment lifecycle.</p>
+      </div>
+      <div class="card">
+        <h3>Cross-Jurisdictional Agent Pipelines</h3>
+        <p>Multi-agent systems spanning compute infrastructure in multiple jurisdictions create data residency
+        and regulatory complexity that no current standard specifically addresses for agentic contexts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <div class="nav-brand-icon">A</div>
+        Agentic AI Security
+      </div>
+      <p>A reference framework for the safe deployment of AI agents.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="incidents.html">Incidents</a></li>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards</a></li>
+        <li><a href="recommendations.html">Guidance</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Standards</h4>
+      <ul>
+        <li><a href="https://www.nist.gov/caisi" target="_blank" rel="noopener">NIST CAISI</a></li>
+        <li><a href="https://genai.owasp.org" target="_blank" rel="noopener">OWASP GenAI</a></li>
+        <li><a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener">CSA</a></li>
+        <li><a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener">Knight/Columbia</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Research</h4>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2510.23883" target="_blank" rel="noopener">Chhabra et al.</a></li>
+        <li><a href="https://dl.acm.org/doi/10.1145/3716628" target="_blank" rel="noopener">ACM Survey</a></li>
+        <li><a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener">MIT AI Agent Index</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Agentic AI Security Framework. Content based on publicly documented incidents and standards as of May 2026.</p>
+    <p>For educational and informational purposes.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
