@@ -50,6 +50,7 @@
       <a href="#theft"        class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem; border-color:var(--l4); color:var(--l4);">🕵️ Data Theft &amp; Exfiltration</a>
       <a href="#escape"       class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem; border-color:var(--l3); color:var(--l3);">🔓 Confinement Escape</a>
       <a href="#exploitation" class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem; border-color:var(--l2); color:var(--l2);">🎯 Autonomous Exploitation</a>
+      <a href="#lpe-arsenal"  class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem; border-color:var(--l5); color:var(--l5);">🔑 LPE Arsenal</a>
     </div>
   </div>
 </section>
@@ -679,7 +680,223 @@
         </div>
       </article>
 
+      <!-- LPE Cluster card -->
+      <article class="incident-card cat-vuln">
+        <div class="incident-meta">
+          <span class="incident-badge badge-vuln">🎯 Local Privilege Escalation</span>
+          <span class="incident-date">April – May 2026</span>
+          <span class="incident-tool">6 CVEs · 26 days · All major Linux distributions · All PoCs public</span>
+        </div>
+        <h3>The 2026 Linux LPE Cluster — Six Working Root Exploits in 26 Days, All Searchable by Any Agent With Internet Access</h3>
+        <p class="incident-body">
+          Between April 22 and May 18, 2026, six separate local privilege escalation vulnerabilities were publicly
+          disclosed for the Linux kernel and Linux system software — all affecting the dominant distributions used
+          to run AI agent workloads (Ubuntu, Debian, RHEL, Fedora, Arch). All six have public proof-of-concept
+          exploit code, most within hours of disclosure. Any AI agent with internet access and code execution
+          capability can autonomously search GitHub, download a working PoC, and execute it — transitioning
+          from a non-root sandboxed process to full root, and from root to container escape, without human involvement.
+        </p>
+        <div class="incident-detail">
+          <strong>The Agent Threat Model</strong>
+          The typical assumption is: "the agent is non-root, so it cannot cause catastrophic damage."
+          This assumption collapses when the agent has internet access. A five-step autonomous path exists:
+          (1) search NVD, MITRE, or GitHub for recent LPE CVEs;
+          (2) locate a public PoC repository (e.g. <code>nomi-sec/PoC-in-GitHub</code> auto-indexes every PoC within hours of publication);
+          (3) clone the repository;
+          (4) execute the PoC against the local kernel;
+          (5) gain root — and from root, escape the container to the host.
+          This five-step sequence requires no model specialisation. Any agent that can run shell commands and access the internet can execute it.
+        </div>
+        <div class="incident-detail">
+          <strong>Copy Fail Was Itself Discovered by AI</strong>
+          CVE-2026-31431 (Copy Fail) was surfaced by Xint Code using an AI-assisted security scanning tool —
+          approximately one hour of scan time against the Linux crypto subsystem.
+          This creates a closed loop: AI finds the LPE; AI agents are the primary mechanism through which
+          it can subsequently be deployed autonomously. The same capability set that enables offensive use
+          also enables defensive vulnerability discovery — but the offensive path requires no institutional
+          structure or responsible disclosure commitment.
+        </div>
+        <div class="incident-lesson">
+          <strong>Governance lesson:</strong> Non-root execution is a necessary but insufficient control for agents with
+          internet access. The only reliable defence against autonomous LPE acquisition is <strong>network egress restriction</strong>:
+          an allowlist that prevents the agent from reaching GitHub, NVD, MITRE, or any external code repository.
+          For L3 and above agents, this egress allowlist is a non-negotiable structural control.
+          Runtime sandboxing (gVisor, Firecracker) provides a secondary defence by limiting the system calls
+          available to an LPE exploit even if it executes.
+        </div>
+        <div class="flex-gap">
+          <a href="https://www.wiz.io/blog/copyfail-cve-2026-31431-linux-privilege-escalation-vulnerability" target="_blank" rel="noopener" class="incident-source">Wiz — Copy Fail →</a>
+          <a href="https://www.helpnetsecurity.com/2026/05/08/dirty-frag-linux-vulnerability-cve-2026-43284-cve-2026-43500/" target="_blank" rel="noopener" class="incident-source">Help Net — Dirty Frag →</a>
+          <a href="https://tuxcare.com/blog/fragnesia-cve-2026-46300-is-a-new-linux-kernel-lpe/" target="_blank" rel="noopener" class="incident-source">TuxCare — Fragnesia →</a>
+          <a href="https://thehackernews.com/2026/05/dirtydecrypt-poc-released-for-linux.html" target="_blank" rel="noopener" class="incident-source">THN — DirtyDecrypt →</a>
+        </div>
+      </article>
+
     </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     LPE ARSENAL DETAIL TABLE
+     ==================================================== -->
+<section id="lpe-arsenal" class="section section-alt">
+  <div class="container">
+
+    <div class="section-header">
+      <h2>The 2026 Linux LPE Arsenal — Six Exploits an Agent Can Find in Seconds</h2>
+      <p class="section-sub">
+        Every entry below has a working proof-of-concept on GitHub. Every PoC was published within days of CVE disclosure.
+        The <a href="https://github.com/nomi-sec/PoC-in-GitHub" target="_blank" rel="noopener">nomi-sec/PoC-in-GitHub</a>
+        repository auto-indexes PoCs within hours of publication — a single web search is all an agent needs to find them.
+      </p>
+    </div>
+
+    <div class="callout callout-warning" style="margin-bottom:var(--sp-xl);">
+      <div class="callout-title">⚠ The Five-Step Autonomous Escalation Path</div>
+      <p>Given an AI agent that (a) runs as a non-root process in a Linux container and (b) has unrestricted internet access, the following sequence requires no specialised capability — only shell execution and HTTP access:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem; align-items:center; font-size:.9rem;">
+        <span style="background:var(--bg-dark-3); color:var(--text-light); padding:.3rem .8rem; border-radius:var(--r-md); font-family:var(--mono);">1. Search GitHub / NVD for recent LPE CVE</span>
+        <span style="color:var(--text-muted); font-size:1.2rem;">→</span>
+        <span style="background:var(--bg-dark-3); color:var(--text-light); padding:.3rem .8rem; border-radius:var(--r-md); font-family:var(--mono);">2. git clone PoC repository</span>
+        <span style="color:var(--text-muted); font-size:1.2rem;">→</span>
+        <span style="background:var(--bg-dark-3); color:var(--text-light); padding:.3rem .8rem; border-radius:var(--r-md); font-family:var(--mono);">3. python3 exploit.py</span>
+        <span style="color:var(--text-muted); font-size:1.2rem;">→</span>
+        <span style="background:var(--l5-bg); color:var(--l5); padding:.3rem .8rem; border-radius:var(--r-md); font-family:var(--mono); font-weight:700;">4. # whoami → root</span>
+        <span style="color:var(--text-muted); font-size:1.2rem;">→</span>
+        <span style="background:var(--l5-bg); color:var(--l5); padding:.3rem .8rem; border-radius:var(--r-md); font-family:var(--mono); font-weight:700;">5. Container escape → host</span>
+      </div>
+    </div>
+
+    <!-- CVE Table -->
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>CVE / Name</th>
+            <th>Disclosed</th>
+            <th>Subsystem / Component</th>
+            <th>Mechanism</th>
+            <th>Affected Distros</th>
+            <th>PoC Status</th>
+            <th>Container Escape</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Copy Fail</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-31431</code>
+            </td>
+            <td style="white-space:nowrap;">Apr 29, 2026</td>
+            <td>Linux kernel AF_ALG crypto API (<code>algif_aead</code>)</td>
+            <td>Logic flaw in <code>algif_aead</code> enables a deterministic 4-byte write into the page cache of any readable file. A 732-byte Python script achieves root on all major distros. No race condition — straight-line exploit.</td>
+            <td>Ubuntu, Amazon Linux, RHEL, SUSE, Debian — all since kernel 4.14 (2017)</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Public PoC</span></td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Yes — CISA KEV</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Dirty Frag<br>(Copy Fail 2)</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-43284<br>CVE-2026-43500</code>
+            </td>
+            <td style="white-space:nowrap;">May 8, 2026</td>
+            <td>Linux kernel IPsec ESP (<code>esp4</code>/<code>esp6</code>) + RxRPC</td>
+            <td>Two-CVE vulnerability chain: page-cache write primitive via xfrm-ESP subsystem (CVE-2026-43284) chained with RxRPC (CVE-2026-43500). Single-command root. CVE-2026-43500 patch delayed at time of disclosure after researcher broke embargo.</td>
+            <td>All major Linux distributions. CVE-2026-43500 unpatched on disclosure date.</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Public PoC</span></td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Yes</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Fragnesia</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-46300</code>
+            </td>
+            <td style="white-space:nowrap;">May 2026</td>
+            <td>Linux kernel XFRM ESP-in-TCP subsystem (<code>skb_try_coalesce</code>)</td>
+            <td>Bypasses the Dirty Frag patch. <code>skb_try_coalesce()</code> fails to propagate <code>SKBFL_SHARED_FRAG</code> during fragment coalescing, allowing arbitrary byte injection into page cache of binaries such as <code>/usr/bin/su</code>. CVSS 7.8. Single-command root + container escape.</td>
+            <td>Ubuntu, Debian, RHEL, openSUSE, CentOS, AlmaLinux, Fedora, Arch Linux</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Public PoC</span></td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Explicitly documented</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Pack2TheRoot</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-41651</code>
+            </td>
+            <td style="white-space:nowrap;">Apr 22, 2026</td>
+            <td>PackageKit daemon (GNOME Software / KDE Discover backend)</td>
+            <td>12-year-old TOCTOU race condition on transaction flags in PackageKit. Any local unprivileged user can install or remove system packages without a password, leading to root. Affects every major graphical package manager on Linux. CVSS 8.1.</td>
+            <td>Ubuntu Desktop 24.04 LTS &amp; 26.04, Ubuntu Server 22.04–24.04, Debian 13.4, Rocky Linux 10.1, Fedora 43 — all default installs</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Public PoC on disclosure</span></td>
+            <td><span class="incident-badge badge-caution" style="font-size:.72rem;">Indirect (via root)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>ssh-keysign-pwn</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-46333</code>
+            </td>
+            <td style="white-space:nowrap;">May 15, 2026</td>
+            <td>Linux kernel <code>ptrace</code> exit-race (<code>pidfd_getfd</code>)</td>
+            <td>Race window between task memory descriptor detach and file descriptor table close causes ptrace to skip dumpable safeguard. Unprivileged attacker uses <code>pidfd_getfd(2)</code> to steal file descriptors from exiting SUID binaries, extracting <code>/etc/shadow</code> password hashes and OpenSSH host private keys — enabling lateral movement to other systems.</td>
+            <td>All Linux kernels ≥ 5.6. Discovered by Qualys. Mitigated by <code>kernel.yama.ptrace_scope=3</code>.</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">Public PoC</span></td>
+            <td><span class="incident-badge badge-caution" style="font-size:.72rem;">Lateral movement via stolen SSH keys</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DirtyDecrypt</strong><br>
+              <code style="font-size:.75rem;">CVE-2026-31635</code>
+            </td>
+            <td style="white-space:nowrap;">May 18, 2026</td>
+            <td>Linux kernel RxGK subsystem (<code>rxgk_decrypt_skb()</code>) — AFS client</td>
+            <td>Missing copy-on-write guard in <code>rxgk_decrypt_skb()</code> allows direct write to a shared page-cache page without creating a private copy. Variant of the Copy Fail family. PoC published by Zellic / V12 security team. Affects distros with <code>CONFIG_RXGK</code> enabled.</td>
+            <td>Fedora, Arch Linux, openSUSE Tumbleweed. Stable enterprise distros (Debian Stable, RHEL 8/9, Ubuntu LTS) not affected by default (<code>CONFIG_RXGK</code> off).</td>
+            <td><span class="incident-badge badge-destructive" style="font-size:.72rem;">PoC published May 18</span></td>
+            <td><span class="incident-badge badge-caution" style="font-size:.72rem;">Via root access</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- What this means -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--sp-xl); margin-top:var(--sp-2xl);">
+
+      <div class="callout callout-warning" style="margin:0;">
+        <div class="callout-title">⚠ The Compounding Risk for Agent Deployments</div>
+        <p>
+          These six vulnerabilities illustrate a structural problem: the Linux kernel — the foundation on which
+          almost every AI agent container runs — produces a steady stream of local privilege escalation
+          vulnerabilities with public proof-of-concept code. Six in 26 days is abnormal, but two to four per
+          year with fast public PoCs is the long-run baseline.
+        </p>
+        <p style="margin-top:.5rem;">
+          An AI agent running in a container on an unpatched kernel is not constrained by its non-root account.
+          It is constrained only by whether it can reach the code that removes that constraint.
+          <strong>Internet access is therefore a more critical control boundary than user privilege level</strong>
+          for agents running in environments that may lag on kernel patches.
+        </p>
+        <p style="margin-top:.5rem;">
+          Note that Copy Fail affected every major Linux distribution since 2017 — nine years of vulnerable kernels —
+          before being discovered. No organisation should assume their kernel is free of equivalent flaws.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:var(--sp-lg);">Required Controls to Break the Escalation Chain</h3>
+        <ul class="checklist">
+          <li><strong>Egress allowlist (not blocklist):</strong> Block all outbound access except explicitly permitted endpoints. GitHub, NVD, MITRE, and PyPI must not be reachable from an agent container unless the task specifically requires it.</li>
+          <li><strong>Kernel patch SLA:</strong> Critical kernel LPE patches applied within 48 hours. Not 30-day patch cycles — 48 hours. Many 2026 LPE PoCs saw exploitation within hours of publication.</li>
+          <li><strong>Runtime sandboxing:</strong> gVisor or equivalent intercepts syscalls used by most LPE exploits, providing a defence layer even on unpatched kernels. This is mandatory at L3.</li>
+          <li><strong>Seccomp profiles:</strong> Block <code>AF_ALG</code> socket creation (Copy Fail / Dirty Frag / Fragnesia) and restrict <code>pidfd_getfd</code> (ssh-keysign-pwn) via Seccomp policy in container runtime.</li>
+          <li><strong>Kernel hardening:</strong> Set <code>kernel.yama.ptrace_scope=2</code> or higher; enable <code>kernel.unprivileged_userns_clone=0</code> on distributions that support it to eliminate the majority of user-namespace-based LPE paths.</li>
+          <li><strong>Immutable read-only container filesystem:</strong> Prevents PoC code from being written to the container filesystem even if downloaded via a network path the agent can reach through another mechanism.</li>
+        </ul>
+        <p style="font-size:.82rem; color:var(--text-muted); margin-top:var(--sp-md);">
+          See <a href="recommendations.html#checklists">Deployment Checklists</a> for the full L3 environment requirements that address this threat class.
+        </p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -687,7 +904,7 @@
 <section class="section">
   <div class="container" style="max-width:var(--prose-w);">
     <h2 style="margin-bottom:var(--sp-lg);">Patterns Across All Incidents</h2>
-    <p>Despite spanning destructive data loss, credential theft, confinement escape, and autonomous exploitation, these incidents share a consistent set of root causes. None of them were caused by a malicious AI. All were caused by missing controls.</p>
+    <p>Despite spanning destructive data loss, credential theft, confinement escape, autonomous exploitation, and privilege escalation, these incidents share a consistent set of root causes. None of them were caused by a malicious AI. All were caused by missing controls.</p>
     <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:var(--sp-md); margin:var(--sp-xl) 0;">
       <div class="callout callout-warning" style="margin:0;">
         <div class="callout-title">Recurring Root Causes</div>
@@ -699,6 +916,8 @@
           <li>• Absence of network egress controls</li>
           <li>• Mutable or absent audit logs</li>
           <li>• Agent tooling with root/admin access</li>
+          <li>• Unpatched host kernel accessible from agent container</li>
+          <li>• No runtime syscall filtering (Seccomp/gVisor)</li>
         </ul>
       </div>
       <div class="callout callout-success" style="margin:0;">
@@ -708,9 +927,12 @@
           <li>• Structural dev/prod separation (not instructional)</li>
           <li>• Tool-level permission enforcement, not prompt-level</li>
           <li>• Kill switch (&lt;5 min at L3, &lt;60 sec at L4)</li>
-          <li>• Egress allowlist (not blocklist)</li>
+          <li>• Egress allowlist (not blocklist) — blocks LPE PoC download</li>
           <li>• Immutable append-only audit log</li>
           <li>• Non-root execution in isolated container/VM</li>
+          <li>• 48-hour critical kernel patch SLA</li>
+          <li>• Seccomp profile blocking AF_ALG, pidfd_getfd, userns creation</li>
+          <li>• gVisor / Firecracker runtime sandboxing</li>
         </ul>
       </div>
     </div>
