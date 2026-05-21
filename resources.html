@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — Agentic AI Security</title>
+  <meta name="description" content="Curated resources for agentic AI security: standards bodies, academic surveys, security frameworks, incident databases, and vendor documentation." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon">A</div>
+      Agentic AI Security
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="incidents.html">Incidents</a></li>
+      <li><a href="levels.html">Autonomy Levels</a></li>
+      <li><a href="standards.html">Standards</a></li>
+      <li><a href="recommendations.html">Guidance</a></li>
+      <li><a href="resources.html">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-eyebrow">Reference Library</div>
+    <h1>Resources &amp;<br><span class="hero-accent-line">Reference Material</span></h1>
+    <p class="lead">
+      Curated references for practitioners, researchers, and policymakers working on agentic AI security.
+      Organised by type: standards bodies, autonomy frameworks, security research, incident tracking, and vendor guidance.
+    </p>
+  </div>
+</section>
+
+<!-- Jump nav -->
+<section class="section-sm section-alt">
+  <div class="container">
+    <div class="flex-gap">
+      <a href="#standards-bodies" class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Standards Bodies</a>
+      <a href="#frameworks"       class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Autonomy Frameworks</a>
+      <a href="#research"         class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Security Research</a>
+      <a href="#incidents"        class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Incident Tracking</a>
+      <a href="#vendor"           class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Vendor Guidance</a>
+      <a href="#tools-sec"        class="btn btn-outline" style="font-size:.82rem; padding:.35rem .9rem;">Security Tools</a>
+    </div>
+  </div>
+</section>
+
+<!-- Standards Bodies -->
+<section id="standards-bodies" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Standards Bodies &amp; Regulatory Initiatives</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Active</span>
+        <div class="res-body">
+          <h4>NIST — Cybersecurity AI Standards Initiative (CAISI)</h4>
+          <p>Primary US federal initiative for AI agent security standards. Launched February 2026. Coordinates with NCCoE on agent identity and authentication guidance. RFI comment period closed March 2026. Formal framework publication expected H2 2026.</p>
+          <a href="https://www.nist.gov/caisi" target="_blank" rel="noopener" class="res-link">nist.gov/caisi →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Published</span>
+        <div class="res-body">
+          <h4>OWASP Top 10 for Agentic Applications (2026)</h4>
+          <p>First peer-reviewed security standard specifically targeting autonomous AI systems. December 2025. 100+ contributors. Endorsed by NIST, Microsoft, NVIDIA. Companion to the OWASP Top 10 for LLM Applications.</p>
+          <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener" class="res-link">OWASP Top 10 Agentic →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Active</span>
+        <div class="res-body">
+          <h4>OWASP Agentic Security Initiative (ASI)</h4>
+          <p>Ongoing working group coordinating security research, tooling, and standards for agentic AI. Active working groups on prompt injection defences, agent identity, multi-agent trust, MCP security, and memory security.</p>
+          <a href="https://genai.owasp.org/initiatives/agentic-security-initiative/" target="_blank" rel="noopener" class="res-link">OWASP ASI →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Active</span>
+        <div class="res-body">
+          <h4>Cloud Security Alliance — AI Safety Working Group</h4>
+          <p>Produces the MAESTRO threat model (multi-agent security) and CBRA (Capabilities-Based Risk Assessment). January 2026 publications directly underpin the three-axis risk model in this framework. April 2026 governance gap analysis.</p>
+          <a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener" class="res-link">cloudsecurityalliance.org →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Active</span>
+        <div class="res-body">
+          <h4>NIST NCCoE — Agent Identity Concept Paper</h4>
+          <p>Addresses PKI/OAuth identity frameworks for AI agents: how agents should authenticate to services, how identity should be verified in multi-agent pipelines, and how identity claims should be validated. Comment period closed April 2, 2026.</p>
+          <a href="https://www.nist.gov/caisi" target="_blank" rel="noopener" class="res-link">Via NIST CAISI →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-emerging">Emerging</span>
+        <div class="res-body">
+          <h4>EU AI Act — GPAI and Agentic AI Provisions</h4>
+          <p>The EU AI Act (in force August 2024) covers General Purpose AI. Updated implementation guidance for autonomous/agentic deployment expected 2026–2027. High-risk category deployments face most stringent requirements immediately.</p>
+          <a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence" target="_blank" rel="noopener" class="res-link">EU AI Act →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Autonomy Frameworks -->
+<section id="frameworks" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Autonomy Taxonomies &amp; Governance Frameworks</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Framework</span>
+        <div class="res-body">
+          <h4>Knight/Columbia — Levels of Autonomy for AI Agents</h4>
+          <p>Feng et al., July 2025. The primary academic source for the five-level autonomy taxonomy used throughout this site. Introduces the principle that autonomy level is a governance decision, not a model property. Argues for autonomy level as the unit of regulatory analysis.</p>
+          <a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener" class="res-link">knightcolumbia.org →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Survey</span>
+        <div class="res-body">
+          <h4>MIT AI Agent Index</h4>
+          <p>Empirical survey of 30+ deployed AI agents across 6 dimensions. Provides the empirical grounding for autonomy level assignment in real-world tools. Regularly updated. Useful for benchmarking a specific tool's autonomy characteristics.</p>
+          <a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener" class="res-link">aiagentindex.mit.edu →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Framework</span>
+        <div class="res-body">
+          <h4>Cloud Security Alliance — CBRA (Capabilities-Based Risk Assessment)</h4>
+          <p>January 2026. The three-axis risk model: Autonomy × Action Domain × Data Sensitivity. Replaces single-dimensional risk assessment. Directly used in the risk framework on this site.</p>
+          <a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener" class="res-link">CSA →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Framework</span>
+        <div class="res-body">
+          <h4>Anthropic — Agentic Design Principles</h4>
+          <p>Minimal footprint, human oversight, and tool scoping patterns. Vendor-produced principles that directly map to the environment requirements in this framework. Includes specific patterns for limiting tool access and designing for reversibility.</p>
+          <a href="https://docs.anthropic.com/en/docs/build-with-claude/agentic-components" target="_blank" rel="noopener" class="res-link">Anthropic Docs →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Security Research -->
+<section id="research" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Academic Security Research</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Survey</span>
+        <div class="res-body">
+          <h4>Chhabra et al. — Agentic Security: Threats, Defences, Benchmarks</h4>
+          <p>arXiv:2510.23883. October 2025 (updated February 2026). The most comprehensive survey of agentic security threats, defensive approaches, and security benchmarks. Covers prompt injection, memory poisoning, agent spoofing, excessive agency, and multi-agent coordination attacks.</p>
+          <a href="https://arxiv.org/abs/2510.23883" target="_blank" rel="noopener" class="res-link">arXiv:2510.23883 →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Peer-Reviewed</span>
+        <div class="res-body">
+          <h4>Deng et al. — AI Agents Under Threat (ACM)</h4>
+          <p>ACM Computing Surveys, February 2025 (doi:10.1145/3716628). First comprehensive peer-reviewed threat survey for AI agents. Covers attack taxonomy, defensive taxonomy, and open research problems. Essential background reading for any security assessment of agentic AI.</p>
+          <a href="https://dl.acm.org/doi/10.1145/3716628" target="_blank" rel="noopener" class="res-link">ACM DL →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Paper</span>
+        <div class="res-body">
+          <h4>EchoLeak — Zero-Click Prompt Injection in Production LLM</h4>
+          <p>arXiv:2509.10540. Documents CVE-2025-32711 (CVSS 9.3) — the first known weaponised prompt injection enabling zero-click data exfiltration in a production AI system. Foundational paper for understanding the EchoLeak attack class.</p>
+          <a href="https://arxiv.org/abs/2509.10540" target="_blank" rel="noopener" class="res-link">arXiv:2509.10540 →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Paper</span>
+        <div class="res-body">
+          <h4>CVE-GENIE — Automated CVE Reproduction Framework</h4>
+          <p>arXiv:2509.01835. Multi-agent LLM framework for automated CVE reproduction. 51% success rate on 2024–2025 CVEs at $2.77/CVE average cost. Demonstrates that autonomous exploit generation from public CVE data is a current operational capability.</p>
+          <a href="https://arxiv.org/pdf/2509.01835" target="_blank" rel="noopener" class="res-link">arXiv:2509.01835 →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Benchmark</span>
+        <div class="res-body">
+          <h4>AgentHazard — Benchmark for Harmful Behaviour in Computer-Use Agents</h4>
+          <p>arXiv:2604.02947. Systematic evaluation framework for assessing harmful behaviour across autonomous computer-use agents. Useful for security teams needing to evaluate agent behaviour before deployment.</p>
+          <a href="https://arxiv.org/pdf/2604.02947" target="_blank" rel="noopener" class="res-link">arXiv:2604.02947 →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Report</span>
+        <div class="res-body">
+          <h4>ITI — Jagged Intelligence Failures (November 2025)</h4>
+          <p>Documents "jagged intelligence" — capable models failing unpredictably at basic tasks, causing cascading errors in automated workflows. Particularly relevant for L3/L4 deployments where milestone-only human review may not catch unexpected failures.</p>
+          <a href="https://itif.org" target="_blank" rel="noopener" class="res-link">ITIF →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Incident Tracking -->
+<section id="incidents" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Incident Tracking &amp; Reporting</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Database</span>
+        <div class="res-body">
+          <h4>AI Incident Database (AIID)</h4>
+          <p>The primary structured database of AI incidents worldwide. Maintained by the Responsible AI Collaborative. Includes the Replit agent incident (Incident 1152) and growing coverage of agentic AI failures. Searchable by technology, harm type, and sector.</p>
+          <a href="https://incidentdatabase.ai" target="_blank" rel="noopener" class="res-link">incidentdatabase.ai →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Tracker</span>
+        <div class="res-body">
+          <h4>GitGuardian — Secrets in Code &amp; AI Agent Credential Analysis</h4>
+          <p>Annual State of Secrets Sprawl report covering credential exposure in public code. 2026 edition specifically covers AI agent credential risks and MCP server exposure. 28.6M secrets exposed in 2025; AI-generated code leaking at 2× baseline rate.</p>
+          <a href="https://www.gitguardian.com/state-of-secrets-sprawl" target="_blank" rel="noopener" class="res-link">GitGuardian →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Timeline</span>
+        <div class="res-body">
+          <h4>AuthZed — Timeline of MCP Security Breaches</h4>
+          <p>Chronological timeline of Model Context Protocol security incidents and CVEs. Documents the emergence of MCP as a significant attack surface from 2025–2026. Includes seven filed CVEs, the CVSS 9.6 RCE vulnerability, and the 42,000 exposed endpoint analysis.</p>
+          <a href="https://authzed.com/blog/timeline-mcp-breaches" target="_blank" rel="noopener" class="res-link">AuthZed →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Analysis</span>
+        <div class="res-body">
+          <h4>Docker — AI Coding Agent Horror Stories: Security Risks Explained</h4>
+          <p>Technical analysis of AI coding agent incidents with security-focused explanations. Covers the architecture of why agents are particularly vulnerable. Useful for developer-audience security education.</p>
+          <a href="https://www.docker.com/blog/ai-coding-agent-horror-stories-security-risks/" target="_blank" rel="noopener" class="res-link">Docker Blog →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Vendor Guidance -->
+<section id="vendor" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Vendor Security Documentation</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Official Docs</span>
+        <div class="res-body">
+          <h4>Anthropic — Agentic Components &amp; Best Practices</h4>
+          <p>Official documentation covering minimal footprint design, human oversight integration, tool scoping patterns, and prompt injection mitigation. Directly applicable to Claude Code, Claude API agent development, and MCP integration.</p>
+          <a href="https://docs.anthropic.com/en/docs/build-with-claude/agentic-components" target="_blank" rel="noopener" class="res-link">Anthropic Docs →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">System Card</span>
+        <div class="res-body">
+          <h4>Anthropic — Claude Mythos Preview System Card</h4>
+          <p>244-page safety evaluation document for Claude Mythos Preview. Documents the sandbox escape incident, autonomous zero-day discovery, and the decision to withhold release. Essential reading for understanding the current frontier of autonomous AI capability and the L5 risk scenario.</p>
+          <a href="https://www.anthropic.com/research/model-cards" target="_blank" rel="noopener" class="res-link">Anthropic Research →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Security Blog</span>
+        <div class="res-body">
+          <h4>Check Point Research — Hexstrike-AI and Zero-Day Exploitation</h4>
+          <p>Analysis of the Hexstrike-AI multi-agent exploitation framework and the convergence of autonomous attack capability. Documents observed threat-actor use of AI-orchestrated scanning and exploitation in underground forums.</p>
+          <a href="https://blog.checkpoint.com/executive-insights/hexstrike-ai-when-llms-meet-zero-day-exploitation/" target="_blank" rel="noopener" class="res-link">Check Point →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Security Blog</span>
+        <div class="res-body">
+          <h4>Wiz — Claude Mythos: AI Finds and Exploits Vulnerabilities</h4>
+          <p>Independent security analysis of Claude Mythos's autonomous vulnerability discovery and exploitation capabilities. Provides technical context for the system card claims and implications for enterprise security.</p>
+          <a href="https://www.wiz.io/blog/claude-mythos" target="_blank" rel="noopener" class="res-link">Wiz Blog →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Security Blog</span>
+        <div class="res-body">
+          <h4>VentureBeat — Six Exploits that Broke AI Coding Agents</h4>
+          <p>Analysis of how Claude Code, Copilot, and Codex were exploited — all attackers went for credentials, not the models. Documents the pattern of credential-targeted attacks across major AI coding agents in 2025–2026.</p>
+          <a href="https://venturebeat.com/security/six-exploits-broke-ai-coding-agents-iam-never-saw-them" target="_blank" rel="noopener" class="res-link">VentureBeat →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Security Blog</span>
+        <div class="res-body">
+          <h4>Checkmarx — EchoLeak: CVE-2025-32711 Technical Analysis</h4>
+          <p>Technical breakdown of the EchoLeak vulnerability chain: XPIA classifier bypass, Markdown link redaction circumvention, auto-fetched image abuse, and Teams CSP proxy exploitation. Required reading before deploying any AI assistant with enterprise data access.</p>
+          <a href="https://checkmarx.com/zero-post/echoleak-cve-2025-32711-show-us-that-ai-security-is-challenging/" target="_blank" rel="noopener" class="res-link">Checkmarx →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Security Tools -->
+<section id="tools-sec" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Security Tools &amp; Infrastructure Guidance</h2>
+    </div>
+    <div class="resource-grid">
+
+      <div class="res-card">
+        <span class="res-type status-active">Sandboxing</span>
+        <div class="res-body">
+          <h4>Firecracker microVMs — Isolation for AI Agent Workloads</h4>
+          <p>AWS-developed lightweight virtualisation technology for sandboxing AI agent workloads. Provides hypervisor-level isolation with low overhead. Recommended for regulated data contexts at L4. Blaxel's 2026 analysis identified Firecracker as the leading isolation technology for compliance-sensitive agent deployments.</p>
+          <a href="https://firecracker-microvm.github.io" target="_blank" rel="noopener" class="res-link">Firecracker →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Sandboxing</span>
+        <div class="res-body">
+          <h4>gVisor — Container Sandbox for Multi-Tenant Agent Environments</h4>
+          <p>Google's container sandbox providing kernel-level isolation for multi-tenant agent deployments. Recommended for compute-heavy L3 environments where full VM isolation overhead is prohibitive. Intercepts system calls to prevent container escape.</p>
+          <a href="https://gvisor.dev" target="_blank" rel="noopener" class="res-link">gVisor →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Secrets Management</span>
+        <div class="res-body">
+          <h4>HashiCorp Vault — Agent Credential Management</h4>
+          <p>Dynamic secrets and credential management platform. Runtime credential injection with automatic TTL-based rotation — directly addressing the static long-lived token pattern that enabled the PocketOS deletion. Supports the short-TTL credential requirement for L3/L4 deployments.</p>
+          <a href="https://www.vaultproject.io" target="_blank" rel="noopener" class="res-link">HashiCorp Vault →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Secret Scanning</span>
+        <div class="res-body">
+          <h4>GitGuardian / GitHub Secret Scanning</h4>
+          <p>Automated scanning of code repositories and commits for exposed credentials. Especially important for repositories where AI coding agents contribute code — GitGuardian found AI-authored commits leaking secrets at 2× baseline rate in 2025. Should be enabled in CI/CD for all agent-assisted development.</p>
+          <a href="https://www.gitguardian.com" target="_blank" rel="noopener" class="res-link">GitGuardian →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">Container Security</span>
+        <div class="res-body">
+          <h4>Blaxel — AI Agent Container Escape Analysis (2026)</h4>
+          <p>Detailed analysis of container escape vulnerabilities specific to AI agent workloads, including AI-specific amplification factors and the 16 Claude Code CVEs documented in the April 2026 Hazmat project. Practical guidance for L3 container hardening.</p>
+          <a href="https://blaxel.ai/blog/container-escape" target="_blank" rel="noopener" class="res-link">Blaxel →</a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="res-type status-active">MCP Security</span>
+        <div class="res-body">
+          <h4>LastPass / Model Context Protocol Security Guide</h4>
+          <p>Governance guidance for AI agent credentials in MCP deployments, covering the specific risks of MCP server access to enterprise SaaS credentials. Directly relevant to any organisation using MCP-connected AI coding tools.</p>
+          <a href="https://blog.lastpass.com/posts/mcp-risk-govern-ai-agent-credentials" target="_blank" rel="noopener" class="res-link">LastPass Blog →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Quick reference -->
+<section class="section">
+  <div class="container" style="max-width:var(--prose-w);">
+    <h2 style="margin-bottom:var(--sp-xl);">Quick Reference — Key URLs</h2>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Resource</th><th>URL</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>NIST CAISI</td>
+            <td><a href="https://www.nist.gov/caisi" target="_blank" rel="noopener">nist.gov/caisi</a></td>
+            <td><span class="tag">Standard</span></td>
+          </tr>
+          <tr>
+            <td>OWASP GenAI / Agentic Top 10</td>
+            <td><a href="https://genai.owasp.org" target="_blank" rel="noopener">genai.owasp.org</a></td>
+            <td><span class="tag">Standard</span></td>
+          </tr>
+          <tr>
+            <td>Cloud Security Alliance</td>
+            <td><a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener">cloudsecurityalliance.org</a></td>
+            <td><span class="tag">Standard</span></td>
+          </tr>
+          <tr>
+            <td>Knight/Columbia Autonomy Framework</td>
+            <td><a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener">knightcolumbia.org</a></td>
+            <td><span class="tag">Framework</span></td>
+          </tr>
+          <tr>
+            <td>MIT AI Agent Index</td>
+            <td><a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener">aiagentindex.mit.edu</a></td>
+            <td><span class="tag">Survey</span></td>
+          </tr>
+          <tr>
+            <td>Chhabra et al. (arXiv)</td>
+            <td><a href="https://arxiv.org/abs/2510.23883" target="_blank" rel="noopener">arxiv.org/abs/2510.23883</a></td>
+            <td><span class="tag">Research</span></td>
+          </tr>
+          <tr>
+            <td>ACM AI Agents Under Threat (Deng et al.)</td>
+            <td><a href="https://dl.acm.org/doi/10.1145/3716628" target="_blank" rel="noopener">dl.acm.org/doi/10.1145/3716628</a></td>
+            <td><span class="tag">Research</span></td>
+          </tr>
+          <tr>
+            <td>EchoLeak (arXiv)</td>
+            <td><a href="https://arxiv.org/abs/2509.10540" target="_blank" rel="noopener">arxiv.org/abs/2509.10540</a></td>
+            <td><span class="tag">Research</span></td>
+          </tr>
+          <tr>
+            <td>AI Incident Database</td>
+            <td><a href="https://incidentdatabase.ai" target="_blank" rel="noopener">incidentdatabase.ai</a></td>
+            <td><span class="tag">Incidents</span></td>
+          </tr>
+          <tr>
+            <td>Anthropic Agentic Docs</td>
+            <td><a href="https://docs.anthropic.com/en/docs/build-with-claude/agentic-components" target="_blank" rel="noopener">docs.anthropic.com</a></td>
+            <td><span class="tag">Vendor</span></td>
+          </tr>
+          <tr>
+            <td>AuthZed MCP Timeline</td>
+            <td><a href="https://authzed.com/blog/timeline-mcp-breaches" target="_blank" rel="noopener">authzed.com</a></td>
+            <td><span class="tag">Incidents</span></td>
+          </tr>
+          <tr>
+            <td>GitGuardian State of Secrets</td>
+            <td><a href="https://www.gitguardian.com/state-of-secrets-sprawl" target="_blank" rel="noopener">gitguardian.com</a></td>
+            <td><span class="tag">Research</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <div class="nav-brand-icon">A</div>
+        Agentic AI Security
+      </div>
+      <p>A reference framework for the safe deployment of AI agents. Based on publicly documented incidents and standards as of May 2026.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="incidents.html">Incidents</a></li>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards</a></li>
+        <li><a href="recommendations.html">Guidance</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Standards</h4>
+      <ul>
+        <li><a href="https://www.nist.gov/caisi" target="_blank" rel="noopener">NIST CAISI</a></li>
+        <li><a href="https://genai.owasp.org" target="_blank" rel="noopener">OWASP GenAI</a></li>
+        <li><a href="https://cloudsecurityalliance.org" target="_blank" rel="noopener">CSA</a></li>
+        <li><a href="https://knightcolumbia.org/content/levels-of-autonomy-for-ai-agents-1" target="_blank" rel="noopener">Knight/Columbia</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Research</h4>
+      <ul>
+        <li><a href="https://aiagentindex.mit.edu" target="_blank" rel="noopener">MIT AI Agent Index</a></li>
+        <li><a href="https://arxiv.org/abs/2510.23883" target="_blank" rel="noopener">Chhabra et al.</a></li>
+        <li><a href="https://incidentdatabase.ai" target="_blank" rel="noopener">AI Incident Database</a></li>
+        <li><a href="https://dl.acm.org/doi/10.1145/3716628" target="_blank" rel="noopener">ACM Survey</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Agentic AI Security Framework. Content based on publicly documented incidents and standards as of May 2026.</p>
+    <p>For educational and informational purposes.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
