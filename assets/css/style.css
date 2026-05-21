@@ -904,6 +904,14 @@ pre {
 }
 .btn-outline:hover { background: var(--bg-dark-3); color: var(--text-light); }
 
+/* Use on light / page-background sections */
+.btn-outline-dark {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-outline-dark:hover { background: var(--bg-alt); color: var(--text-primary); text-decoration: none; }
+
 /* --- Back to top --- */
 #back-to-top {
   position: fixed;
