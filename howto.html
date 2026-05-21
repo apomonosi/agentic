@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Agentic Workflows — Agentic AI Security</title>
+  <meta name="description" content="Practical guide for students and researchers: how to use AI coding agents safely using cloud workflows, Docker containers, VMs, buffer identities, and local git servers." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* How-to page extras */
+    .step-list { list-style: none; display: grid; gap: var(--sp-sm); counter-reset: step-counter; }
+    .step-list li {
+      display: flex; gap: var(--sp-md); align-items: flex-start;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: var(--sp-md) var(--sp-lg);
+      font-size: .93rem; color: var(--text-secondary);
+      counter-increment: step-counter;
+    }
+    .step-list li::before {
+      content: counter(step-counter);
+      flex-shrink: 0; width: 26px; height: 26px;
+      background: var(--accent); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 700; margin-top: .05rem;
+    }
+    .method-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+      margin-bottom: var(--sp-2xl);
+    }
+    .method-header {
+      display: flex; align-items: center; gap: var(--sp-lg);
+      padding: var(--sp-xl); border-bottom: 1px solid var(--border);
+    }
+    .method-num {
+      width: 48px; height: 48px; border-radius: var(--r-md);
+      background: var(--bg-dark); color: var(--text-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 800; flex-shrink: 0;
+    }
+    .method-header h3 { font-size: 1.25rem; margin-bottom: .25rem; }
+    .method-header .method-sub { font-size: .88rem; color: var(--text-muted); margin: 0; }
+    .method-body { padding: var(--sp-xl); }
+    .method-body h4 { font-size: 1rem; margin: var(--sp-lg) 0 var(--sp-sm); color: var(--text-primary); }
+    .method-body h4:first-child { margin-top: 0; }
+    .method-body p { font-size: .93rem; }
+    pre.code-block {
+      background: var(--bg-dark);
+      color: #c9d1d9;
+      border-radius: var(--r-md);
+      padding: var(--sp-lg);
+      overflow-x: auto;
+      font-size: .82rem;
+      line-height: 1.65;
+      margin: var(--sp-md) 0;
+      border: 1px solid var(--border-dark);
+    }
+    pre.code-block .comment { color: #6a9955; }
+    pre.code-block .prompt  { color: var(--l1); font-weight: 600; }
+    pre.code-block .hi      { color: var(--l3); }
+    pre.code-block .warn    { color: var(--l5); }
+    .arch-diagram {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-radius: var(--r-md);
+      padding: var(--sp-xl);
+      font-family: var(--mono);
+      font-size: .82rem;
+      line-height: 1.9;
+      overflow-x: auto;
+      margin: var(--sp-md) 0;
+    }
+    .arch-diagram .safe  { color: var(--l1); }
+    .arch-diagram .risky { color: var(--l5); }
+    .arch-diagram .mid   { color: var(--l3); }
+    .risk-pill {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .72rem; font-weight: 700; padding: .2rem .65rem;
+      border-radius: 20px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+    }
+    .risk-low  { background: var(--l1-bg); color: var(--l1); }
+    .risk-med  { background: var(--l2-bg); color: var(--l2); }
+    .risk-high { background: var(--l3-bg); color: var(--l3); }
+    .risk-red  { background: var(--l5-bg); color: var(--l5); }
+    .tool-tag {
+      display: inline-block; background: var(--bg-alt); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: var(--r-sm);
+      font-size: .72rem; font-weight: 600; padding: .15rem .5rem;
+      font-family: var(--mono);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon">A</div>
+      Agentic AI Security
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="incidents.html">Incidents</a></li>
+      <li><a href="levels.html">Autonomy Levels</a></li>
+      <li><a href="standards.html">Standards</a></li>
+      <li><a href="recommendations.html">Guidance</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="howto.html">How To</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-eyebrow">Practical Guide — Students &amp; Researchers</div>
+    <h1>How to Use AI Agents<br><span class="hero-accent-line">Without Getting Burned</span></h1>
+    <p class="lead">
+      You do not have to choose between AI productivity and security.
+      This page gives you concrete setups — cloud workflows, Docker containers, VMs, buffer identities,
+      and local git servers — that let you use Codex CLI, Claude Code, and OpenCode at high autonomy
+      while keeping your real credentials, your host system, and your upstream repositories safe.
+    </p>
+  </div>
+</section>
+
+<!-- Jump nav -->
+<section class="section-sm section-alt">
+  <div class="container">
+    <p style="font-size:.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:var(--sp-sm);">Jump to setup:</p>
+    <div class="flex-gap">
+      <a href="#decision"    class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">Quick Decision Guide</a>
+      <a href="#cloud"       class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">☁️ Cloud Workflows</a>
+      <a href="#container"   class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">🐳 Container Setup</a>
+      <a href="#vm"          class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">💻 VM Setup</a>
+      <a href="#identity"    class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">🎭 Buffer Identity</a>
+      <a href="#gitbuffer"   class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">📦 Git Buffer Server</a>
+      <a href="#dmz"         class="btn btn-outline-dark" style="font-size:.82rem; padding:.35rem .9rem;">🔒 DMZ Setup</a>
+    </div>
+  </div>
+</section>
+
+<!-- Quick decision guide -->
+<section id="decision" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Quick Decision Guide</h2>
+      <p class="section-sub">Pick the row that best describes your situation. Follow the recommended setup. Upgrade your isolation as the stakes increase.</p>
+    </div>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Your situation</th>
+            <th>Recommended setup</th>
+            <th>Risk</th>
+            <th>Jump to</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Exploring AI on a personal public project</td>
+            <td>Cloud web workflow (claude.ai/code + GitHub)</td>
+            <td><span class="risk-pill risk-low">Low</span></td>
+            <td><a href="#cloud">Cloud →</a></td>
+          </tr>
+          <tr>
+            <td>Course or class project, no sensitive data</td>
+            <td>Cloud web workflow with a dedicated GitHub account</td>
+            <td><span class="risk-pill risk-low">Low</span></td>
+            <td><a href="#cloud">Cloud →</a></td>
+          </tr>
+          <tr>
+            <td>Research project — internal data, not regulated</td>
+            <td>Local Docker container + buffer identity + egress restriction</td>
+            <td><span class="risk-pill risk-med">Managed</span></td>
+            <td><a href="#container">Container →</a></td>
+          </tr>
+          <tr>
+            <td>High-autonomy agent on your own codebase (no org data)</td>
+            <td>Vagrant VM with snapshot rollback + buffer identity</td>
+            <td><span class="risk-pill risk-med">Managed</span></td>
+            <td><a href="#vm">VM →</a></td>
+          </tr>
+          <tr>
+            <td>Research involving confidential or regulated data</td>
+            <td>KVM/libvirt VM + buffer identity + local Gitea server</td>
+            <td><span class="risk-pill risk-high">Elevated</span></td>
+            <td><a href="#gitbuffer">Git Buffer →</a></td>
+          </tr>
+          <tr>
+            <td>Shared research group infrastructure / lab server</td>
+            <td>DMZ sandbox server + Gitea buffer + institutional sign-off</td>
+            <td><span class="risk-pill risk-high">Elevated — needs IT</span></td>
+            <td><a href="#dmz">DMZ →</a></td>
+          </tr>
+          <tr>
+            <td>Anything involving production systems, customer data, or organisational credentials</td>
+            <td style="color:var(--l5); font-weight:600;">Do not use high-autonomy agents — see <a href="recommendations.html#redlines">institutional guidance</a></td>
+            <td><span class="risk-pill risk-red">Stop</span></td>
+            <td><a href="recommendations.html">Guidance →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info" style="margin-top:var(--sp-xl);">
+      <div class="callout-title">ℹ The core safety principle across all setups</div>
+      <p>
+        Isolation must be <strong>structural</strong>, not instructional.
+        Telling the agent "don't touch my home directory" is not a control — it is a request.
+        The controls described below prevent the agent from accessing what it should not access
+        by design, not by instruction.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     CLOUD WORKFLOWS
+     ===================================================== -->
+<section id="cloud" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>☁️ Cloud Web Workflows — The Safest Starting Point</h2>
+      <p class="section-sub">
+        When you use a cloud-based AI coding interface, the agent runs on the provider's infrastructure
+        inside an ephemeral container — not on your local machine. Your SSH keys, local credentials,
+        host filesystem, and other running processes are never exposed.
+      </p>
+    </div>
+
+    <!-- What cloud workflows protect -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-xl); margin-bottom:var(--sp-2xl);">
+      <div class="callout callout-success" style="margin:0;">
+        <div class="callout-title">✓ What cloud workflows protect</div>
+        <ul style="list-style:none; display:grid; gap:.4rem; font-size:.9rem;">
+          <li>• Your local filesystem — not reachable from the cloud container</li>
+          <li>• Your SSH keys and GPG keys</li>
+          <li>• Your <code>~/.aws</code>, <code>~/.config</code>, environment variables</li>
+          <li>• Other running processes and services on your machine</li>
+          <li>• Other repositories you have access to locally</li>
+        </ul>
+      </div>
+      <div class="callout callout-caution" style="margin:0;">
+        <div class="callout-title">⚠ What cloud workflows do NOT protect</div>
+        <ul style="list-style:none; display:grid; gap:.4rem; font-size:.9rem;">
+          <li>• Secrets committed into the repository itself</li>
+          <li>• A GitHub token with broad org-wide scope</li>
+          <li>• Private repository content the agent reads during its task</li>
+          <li>• Other repos accessible via a connected GitHub account</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Claude Code Web -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">A</div>
+        <div>
+          <h3>Claude Code on the Web <span class="tool-tag">claude.ai/code</span></h3>
+          <p class="method-sub">Agent runs in Anthropic's ephemeral cloud container · Works with GitHub and GitLab · Pushes back via a branch/PR</p>
+        </div>
+        <span class="risk-pill risk-low" style="margin-left:auto; flex-shrink:0;">Low Risk</span>
+      </div>
+      <div class="method-body">
+        <h4>How it works</h4>
+        <p>
+          When you open <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>,
+          the session spins up a temporary container on Anthropic's infrastructure.
+          Your connected GitHub or GitLab repository is cloned into that container.
+          The agent reads and modifies code there, then pushes commits back to a branch on GitHub/GitLab.
+          When the session ends, the container is destroyed.
+          Your local machine is not involved at any stage.
+        </p>
+
+        <div class="arch-diagram">
+<span class="safe">Your browser</span>  ──── HTTPS ────▶  <span class="safe">Anthropic cloud container</span>
+                                              │  (ephemeral, isolated, non-root)
+                                              │  clones / pushes
+                                              ▼
+                              <span class="mid">GitHub / GitLab repository</span>
+                                     (branch, then PR)
+        </div>
+
+        <h4>One-time setup (15 minutes)</h4>
+        <ol class="step-list">
+          <li>Create a <strong>dedicated GitHub account</strong> for agent work (e.g. <code>yourname-agent</code>). See the <a href="#identity">Buffer Identity section</a> for why this matters.</li>
+          <li>Fork or transfer the project repository to the agent account — or give it collaborator access with write permission to a single repo only.</li>
+          <li>Go to <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> and log in with your main Anthropic account. Connect GitHub using the agent account's OAuth, not your personal account.</li>
+          <li>Select the repository. The agent will propose a branch name. Accept it — never ask the agent to push directly to <code>main</code>.</li>
+          <li>Review the PR diff before merging. Treat every agent commit like a code review from a fast, confident, but occasionally wrong colleague.</li>
+        </ol>
+
+        <h4>Hardening the GitHub connection</h4>
+        <p>When connecting GitHub to claude.ai/code, GitHub asks which repositories to grant access to. Select <strong>Only select repositories</strong> and pick only the specific repo you are working on. Do not grant access to all repositories. This limits blast radius if the agent does something unexpected.</p>
+
+        <div class="callout callout-success" style="margin-top:var(--sp-lg);">
+          <div class="callout-title">✓ This setup maps to L2 — the institutional reference point</div>
+          <p>Reviewing the PR diff before merging is the human-in-the-loop acceptance step that characterises L2. You are approving each batch of changes. The agent cannot affect anything outside the scoped repository.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Codex / OpenAI web -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">B</div>
+        <div>
+          <h3>Codex via ChatGPT / OpenAI Platform <span class="tool-tag">platform.openai.com</span></h3>
+          <p class="method-sub">Agent runs in OpenAI's infrastructure · GitHub integration · Similar safety profile to claude.ai/code</p>
+        </div>
+        <span class="risk-pill risk-low" style="margin-left:auto; flex-shrink:0;">Low Risk</span>
+      </div>
+      <div class="method-body">
+        <p>
+          OpenAI's Codex agent (accessible via ChatGPT Plus or the platform API) follows the same execution model:
+          the agent runs in OpenAI's cloud environment, clones your connected repository, makes changes,
+          and pushes to a branch. Your local machine is not involved.
+        </p>
+        <h4>Setup</h4>
+        <ol class="step-list">
+          <li>Connect GitHub via <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> or ChatGPT Plus. When prompted, restrict repository access to <strong>selected repos only</strong>.</li>
+          <li>Use the same dedicated agent GitHub account described in the Claude Code Web setup above. Do not connect your personal account.</li>
+          <li>Review every proposed change as a diff before applying. Never accept "apply all" without reading.</li>
+        </ol>
+        <h4>Codex CLI (local) is different</h4>
+        <p>
+          The <strong>Codex CLI</strong> (<code>codex</code> command) runs locally on your machine.
+          It does <em>not</em> share the cloud-isolation safety of the web interface.
+          For the CLI, use the container or VM setup described in the sections below.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     CONTAINER SETUP
+     ===================================================== -->
+<section id="container" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🐳 Local Container Isolation</h2>
+      <p class="section-sub">
+        Run Claude Code CLI, Codex CLI, or OpenCode inside a Docker or Podman container.
+        The container has access only to the project directory you explicitly mount.
+        Your host filesystem, credentials, and SSH keys are invisible to it.
+      </p>
+    </div>
+
+    <div class="callout callout-caution">
+      <div class="callout-title">⚠ The critical difference from the cloud setup</div>
+      <p>
+        When you run a CLI agent locally, it runs with <strong>your user's full permissions</strong>
+        on your machine. Without containerisation, it can read your SSH keys, AWS credentials,
+        shell history, and every file you have access to.
+        A container removes that exposure — but only if you mount the filesystem correctly
+        and restrict the network.
+      </p>
+    </div>
+
+    <!-- Step 1: Dockerfile -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">1</div>
+        <div>
+          <h3>Build a reusable agent container image</h3>
+          <p class="method-sub">One image per tool (Claude Code, Codex, OpenCode) — build once, reuse per project</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <h4>Dockerfile — Claude Code CLI</h4>
+        <pre class="code-block"><span class="comment"># Save as: ~/agent-images/claude-code/Dockerfile</span>
+FROM ubuntu:24.04
+
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    git curl ca-certificates nodejs npm python3 python3-pip \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+<span class="comment"># Install Claude Code globally</span>
+RUN npm install -g @anthropic-ai/claude-code
+
+<span class="comment"># Create non-root agent user — no sudo, no home dir on host</span>
+RUN useradd -m -s /bin/bash -u 1500 agentuser
+USER agentuser
+WORKDIR /project
+
+<span class="comment"># Minimal, safe git identity (overridden at runtime)</span>
+RUN git config --global user.name  "Agent Sandbox" \
+ &amp;&amp; git config --global user.email "agent@sandbox.local" \
+ &amp;&amp; git config --global init.defaultBranch main
+
+ENTRYPOINT ["claude"]</pre>
+
+        <h4>Dockerfile — Codex CLI</h4>
+        <pre class="code-block">FROM ubuntu:24.04
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    git curl ca-certificates nodejs npm \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+RUN npm install -g @openai/codex
+RUN useradd -m -s /bin/bash -u 1500 agentuser
+USER agentuser
+WORKDIR /project
+RUN git config --global user.name "Agent Sandbox" \
+ &amp;&amp; git config --global user.email "agent@sandbox.local"
+ENTRYPOINT ["codex"]</pre>
+
+        <h4>Dockerfile — OpenCode</h4>
+        <pre class="code-block">FROM ubuntu:24.04
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    git curl ca-certificates nodejs npm \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+<span class="comment"># OpenCode: open-source terminal AI coding UI</span>
+RUN npm install -g opencode-ai
+RUN useradd -m -s /bin/bash -u 1500 agentuser
+USER agentuser
+WORKDIR /project
+RUN git config --global user.name "Agent Sandbox" \
+ &amp;&amp; git config --global user.email "agent@sandbox.local"
+ENTRYPOINT ["opencode"]</pre>
+
+        <h4>Build the images</h4>
+        <pre class="code-block"><span class="prompt">$</span> docker build -t claude-agent ~/agent-images/claude-code/
+<span class="prompt">$</span> docker build -t codex-agent  ~/agent-images/codex/
+<span class="prompt">$</span> docker build -t open-agent   ~/agent-images/opencode/</pre>
+      </div>
+    </div>
+
+    <!-- Step 2: Network isolation -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">2</div>
+        <div>
+          <h3>Create a restricted network</h3>
+          <p class="method-sub">Allow only the API endpoint the agent needs — block everything else including GitHub raw content (PoC download vector)</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <h4>Option A — Isolated bridge with DNS sinkhole (recommended)</h4>
+        <p>Create a Docker network that routes through your host, then use <code>iptables</code> to allowlist only the required API endpoints. This is the most robust approach.</p>
+        <pre class="code-block"><span class="comment"># Create the agent network</span>
+<span class="prompt">$</span> docker network create --driver bridge agent-net
+
+<span class="comment"># Allow only Anthropic API (adjust IP ranges for your provider)</span>
+<span class="comment"># Run these as root on the host after creating the network:</span>
+<span class="prompt">#</span> iptables -I FORWARD -i br-agent-net -d 0.0.0.0/0 -j DROP
+<span class="prompt">#</span> iptables -I FORWARD -i br-agent-net -d &lt;anthropic-api-ip-range&gt; -j ACCEPT
+
+<span class="comment"># Simpler: resolve the API hostname and allow only that IP</span>
+<span class="prompt">$</span> dig +short api.anthropic.com   <span class="comment"># note the IP</span></pre>
+
+        <h4>Option B — No network at all (fully offline agent)</h4>
+        <p>For tasks that do not require the agent to browse the web — only local code modification and local git — pass <code>--network=none</code>. The agent still calls the <em>remote</em> model API, so this only works if you proxy API traffic through the host.</p>
+        <pre class="code-block"><span class="comment"># Completely air-gapped: agent can only talk to host-forwarded API proxy</span>
+<span class="prompt">$</span> docker run -it --rm --network=none \
+    -v "$(pwd)":/project:rw \
+    -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+    claude-agent</pre>
+
+        <h4>Option C — Default Docker NAT with DNS block (practical middle ground)</h4>
+        <p>Use Docker's default NAT network but pass a custom DNS server that sinkhole-blocks GitHub, npm, PyPI, and other PoC-download vectors. The agent can still reach the AI API.</p>
+        <pre class="code-block"><span class="prompt">$</span> docker run -it --rm \
+    --network=agent-net \
+    --dns=1.1.1.1 \
+    <span class="comment"># Use your own DNS with block rules for raw.githubusercontent.com,</span>
+    <span class="comment"># github.com/raw, pypi.org, npmjs.com (unless required)</span>
+    -v "$(pwd)":/project:rw \
+    -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+    claude-agent</pre>
+      </div>
+    </div>
+
+    <!-- Step 3: Running safely -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">3</div>
+        <div>
+          <h3>Run the agent container</h3>
+          <p class="method-sub">The complete safe run command — one project at a time</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <h4>The safe run template</h4>
+        <pre class="code-block"><span class="comment"># Go to your project directory first</span>
+<span class="prompt">$</span> cd ~/projects/my-research-project
+
+<span class="comment"># Commit everything first — gives you a clean rollback point</span>
+<span class="prompt">$</span> git add -A &amp;&amp; git commit -m "pre-agent snapshot"
+
+<span class="comment"># Run the agent container</span>
+<span class="prompt">$</span> docker run -it --rm \
+    --name agent-session \
+    --network agent-net \          <span class="comment"># restricted network (see above)</span>
+    --cap-drop=ALL \               <span class="comment"># drop all Linux capabilities</span>
+    --security-opt=no-new-privileges \   <span class="comment"># block privilege escalation</span>
+    --read-only \                  <span class="comment"># read-only container filesystem</span>
+    --tmpfs /tmp:size=100m \       <span class="comment"># writable temp area only</span>
+    -v "$(pwd)":/project:rw \      <span class="comment"># only the project dir — nothing else</span>
+    -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+    claude-agent
+
+<span class="comment"># After the session: review every change before pushing</span>
+<span class="prompt">$</span> git diff HEAD
+<span class="prompt">$</span> git log --oneline -10</pre>
+
+        <h4>What this prevents</h4>
+        <ul style="list-style:none; display:grid; gap:.35rem; font-size:.9rem; color:var(--text-secondary);">
+          <li>✓ Agent cannot read <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.gitconfig</code> — not mounted</li>
+          <li>✓ Agent cannot install packages to the host — read-only filesystem</li>
+          <li>✓ <code>--cap-drop=ALL</code> removes <code>CAP_SYS_PTRACE</code>, <code>CAP_NET_ADMIN</code>, and others used by LPE exploits</li>
+          <li>✓ <code>no-new-privileges</code> blocks SUID-based escalation (relevant to Pack2TheRoot, ssh-keysign-pwn)</li>
+          <li>✓ Restricted network prevents downloading PoC exploit code</li>
+          <li>✓ Non-root <code>agentuser</code> inside container — even if it escapes, it maps to UID 1500 (not root) on the host</li>
+        </ul>
+
+        <h4>Adding a Seccomp profile (advanced — blocks AF_ALG exploit path)</h4>
+        <p>To block the syscalls used by the 2026 LPE cluster (Copy Fail, Dirty Frag, Fragnesia), add a Seccomp profile that denies <code>AF_ALG</code> socket creation and restricts <code>pidfd_getfd</code>:</p>
+        <pre class="code-block"><span class="comment"># Save as ~/agent-images/seccomp-agent.json — deny dangerous syscalls</span>
+{
+  "defaultAction": "SCMP_ACT_ALLOW",
+  "syscalls": [
+    { "names": ["socket"],    "action": "SCMP_ACT_ERRNO",
+      "args": [{"index":0,"value":38,"op":"SCMP_CMP_EQ"}] },  <span class="comment">// AF_ALG=38</span>
+    { "names": ["pidfd_getfd","ptrace"], "action": "SCMP_ACT_ERRNO" }
+  ]
+}
+
+<span class="comment"># Then add to docker run:</span>
+--security-opt seccomp=~/agent-images/seccomp-agent.json</pre>
+
+        <h4>Rootless Podman (recommended over Docker)</h4>
+        <p>Podman runs without a root daemon. The container processes are owned by your user, not root — limiting host exposure even further.</p>
+        <pre class="code-block"><span class="prompt">$</span> podman run -it --rm \
+    --userns=keep-id \             <span class="comment"># map container UID to your host UID</span>
+    --security-opt=no-new-privileges \
+    -v "$(pwd)":/project:rw,z \    <span class="comment"># :z sets correct SELinux label</span>
+    -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+    claude-agent</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     VM SETUP
+     ===================================================== -->
+<section id="vm" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>💻 Virtual Machine Isolation</h2>
+      <p class="section-sub">
+        A VM provides stronger isolation than a container: the agent runs a completely separate kernel.
+        Even if the agent exploits a kernel LPE, it escapes into the VM's kernel — not your host kernel.
+        Use VMs when you need snapshot rollback, or when container isolation is not enough.
+      </p>
+    </div>
+
+    <!-- Vagrant -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">A</div>
+        <div>
+          <h3>Vagrant + VirtualBox <span class="tool-tag">cross-platform</span></h3>
+          <p class="method-sub">Works on macOS, Windows, Linux · Reproducible · Snapshot rollback · 10-minute setup</p>
+        </div>
+        <span class="risk-pill risk-med" style="margin-left:auto; flex-shrink:0;">Managed</span>
+      </div>
+      <div class="method-body">
+        <h4>Prerequisites</h4>
+        <p>Install <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener">VirtualBox</a> and <a href="https://developer.hashicorp.com/vagrant/downloads" target="_blank" rel="noopener">Vagrant</a>. Both are free.</p>
+
+        <h4>Vagrantfile</h4>
+        <pre class="code-block"><span class="comment"># Save as: ~/agent-vms/Vagrantfile</span>
+Vagrant.configure("2") do |config|
+  config.vm.box      = "ubuntu/jammy64"
+  config.vm.hostname = "agent-sandbox"
+
+  <span class="comment"># NAT network only — the VM can reach the internet outbound,</span>
+  <span class="comment"># but nothing on your LAN/host is reachable from inside the VM.</span>
+  <span class="comment"># Do NOT add a host-only or bridged adapter.</span>
+
+  <span class="comment"># Share ONLY the project folder, never the home directory</span>
+  config.vm.synced_folder "./project", "/home/vagrant/project",
+    owner: "vagrant", group: "vagrant",
+    mount_options: ["dmode=755,fmode=644"]
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 2048
+    vb.cpus   = 2
+    vb.name   = "agent-sandbox"
+    <span class="comment"># Disable USB and audio — reduces attack surface</span>
+    vb.customize ["modifyvm", :id, "--usb",        "off"]
+    vb.customize ["modifyvm", :id, "--audio",      "none"]
+    vb.customize ["modifyvm", :id, "--clipboard",  "disabled"]
+    vb.customize ["modifyvm", :id, "--draganddrop","disabled"]
+  end
+
+  config.vm.provision "shell", privileged: true, inline: &lt;&lt;-SHELL
+    apt-get update -qq
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    apt-get install -y nodejs git python3 python3-pip
+    npm install -g @anthropic-ai/claude-code @openai/codex opencode-ai
+
+    <span class="comment"># Harden: disable ptrace for unprivileged users</span>
+    echo "kernel.yama.ptrace_scope = 2" &gt;&gt; /etc/sysctl.d/99-agent.conf
+    sysctl -p /etc/sysctl.d/99-agent.conf
+
+    <span class="comment"># Buffer git identity — no real name or email</span>
+    sudo -u vagrant git config --global user.name  "Agent Sandbox"
+    sudo -u vagrant git config --global user.email "agent@sandbox.local"
+  SHELL
+end</pre>
+
+        <h4>Daily workflow</h4>
+        <pre class="code-block"><span class="comment"># First time — provision the VM</span>
+<span class="prompt">$</span> mkdir ~/agent-vms/project   <span class="comment"># put your project here</span>
+<span class="prompt">$</span> cd ~/agent-vms &amp;&amp; vagrant up
+
+<span class="comment"># Take a clean snapshot before each agent session</span>
+<span class="prompt">$</span> vagrant snapshot save clean-state
+
+<span class="comment"># Enter the VM and run the agent</span>
+<span class="prompt">$</span> vagrant ssh
+<span class="hi">vagrant@agent-sandbox:~$</span> export ANTHROPIC_API_KEY="sk-ant-..."
+<span class="hi">vagrant@agent-sandbox:~$</span> cd project
+<span class="hi">vagrant@agent-sandbox:~$</span> claude       <span class="comment"># or: codex / opencode</span>
+
+<span class="comment"># After the session — review changes from the host</span>
+<span class="prompt">$</span> cat ~/agent-vms/project/&lt;changed-file&gt;
+
+<span class="comment"># Roll back if something went wrong</span>
+<span class="prompt">$</span> vagrant snapshot restore clean-state
+
+<span class="comment"># Stop the VM when not in use</span>
+<span class="prompt">$</span> vagrant halt
+
+<span class="comment"># Destroy completely when the project is done</span>
+<span class="prompt">$</span> vagrant destroy</pre>
+
+        <div class="callout callout-info" style="margin-top:var(--sp-lg);">
+          <div class="callout-title">ℹ Snapshot = instant undo</div>
+          <p>The <code>vagrant snapshot save clean-state</code> / <code>restore clean-state</code> pattern is your most important safety tool. Always take a snapshot before starting an agent session on new or risky tasks. Restoring takes about 10 seconds.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KVM -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">B</div>
+        <div>
+          <h3>KVM / libvirt <span class="tool-tag">Linux only</span></h3>
+          <p class="method-sub">Better performance than VirtualBox · Hardware virtualisation · Preferred for headless server use</p>
+        </div>
+        <span class="risk-pill risk-med" style="margin-left:auto; flex-shrink:0;">Managed</span>
+      </div>
+      <div class="method-body">
+        <h4>Install on Ubuntu/Debian</h4>
+        <pre class="code-block"><span class="prompt">$</span> sudo apt install -y qemu-kvm libvirt-daemon-system \
+    virtinst virt-manager bridge-utils
+<span class="prompt">$</span> sudo usermod -aG libvirt,kvm $USER
+<span class="prompt">$</span> newgrp libvirt</pre>
+
+        <h4>Create the agent VM</h4>
+        <pre class="code-block"><span class="prompt">$</span> virt-install \
+    --name     agent-sandbox \
+    --ram      2048 \
+    --vcpus    2 \
+    --disk     path=/var/lib/libvirt/images/agent-sandbox.qcow2,size=20,format=qcow2 \
+    --os-variant ubuntu22.04 \
+    --network  network=default \   <span class="comment"># NAT — outbound only, no host LAN access</span>
+    --graphics none \
+    --console  pty,target_type=serial \
+    --location 'https://releases.ubuntu.com/22.04/ubuntu-22.04.5-live-server-amd64.iso' \
+    --extra-args 'console=ttyS0,115200n8 --- console=ttyS0,115200n8'</pre>
+
+        <h4>Share project directory via virtiofs</h4>
+        <pre class="code-block"><span class="comment"># Add a shared filesystem mount (edit VM XML)</span>
+<span class="prompt">$</span> virsh edit agent-sandbox
+<span class="comment"># Add inside &lt;devices&gt;:</span>
+&lt;filesystem type="mount" accessmode="passthrough"&gt;
+  &lt;driver type="virtiofs"/&gt;
+  &lt;source dir="/home/yourname/agent-projects/my-project"/&gt;
+  &lt;target dir="project"/&gt;
+&lt;/filesystem&gt;
+
+<span class="comment"># Inside the VM, mount it:</span>
+<span class="hi">agent-vm:~$</span> sudo mount -t virtiofs project /home/ubuntu/project</pre>
+
+        <h4>Snapshots</h4>
+        <pre class="code-block"><span class="comment"># Save snapshot (VM must be shut off or running)</span>
+<span class="prompt">$</span> virsh snapshot-create-as agent-sandbox clean-state \
+    --description "before agent session" --atomic
+
+<span class="comment"># List snapshots</span>
+<span class="prompt">$</span> virsh snapshot-list agent-sandbox
+
+<span class="comment"># Revert to snapshot</span>
+<span class="prompt">$</span> virsh snapshot-revert agent-sandbox clean-state
+
+<span class="comment"># Delete VM when done</span>
+<span class="prompt">$</span> virsh destroy agent-sandbox &amp;&amp; virsh undefine agent-sandbox \
+    --remove-all-storage</pre>
+
+        <h4>Harden the VM kernel</h4>
+        <pre class="code-block"><span class="comment"># Inside the VM — add to /etc/sysctl.d/99-agent-harden.conf</span>
+kernel.yama.ptrace_scope            = 2   <span class="comment"># blocks ssh-keysign-pwn</span>
+kernel.unprivileged_userns_clone    = 0   <span class="comment"># blocks userns-based LPE paths</span>
+kernel.dmesg_restrict               = 1
+kernel.kptr_restrict                = 2
+net.ipv4.tcp_syncookies             = 1
+
+<span class="hi">agent-vm:~$</span> sudo sysctl -p /etc/sysctl.d/99-agent-harden.conf</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     BUFFER IDENTITY
+     ===================================================== -->
+<section id="identity" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎭 The Buffer Identity Pattern</h2>
+      <p class="section-sub">
+        Never give an AI agent access to your personal GitHub account, SSH keys, or git credentials.
+        Create a dedicated identity for agent work. This limits what the agent can reach,
+        and prevents agent-authored commits from appearing in your personal commit history.
+      </p>
+    </div>
+
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">1</div>
+        <div>
+          <h3>Dedicated GitHub / GitLab account</h3>
+          <p class="method-sub">5 minutes to set up · Prevents credential leakage to any repository you have personal access to</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <h4>Setup</h4>
+        <ol class="step-list">
+          <li>Create a second GitHub account with a separate email address (e.g. a free ProtonMail address). Name it something like <code>yourname-agent</code> or <code>yourname-sandbox</code>.</li>
+          <li>Fork or transfer project repositories to this account. Grant it collaborator write access on a per-repository basis — <strong>never organisation-wide admin access</strong>.</li>
+          <li>Create a <strong>fine-grained Personal Access Token</strong> on the agent account: Settings → Developer settings → Fine-grained tokens. Scope it to <em>Contents: read+write</em> and <em>Pull requests: write</em> on the specific repository only. Set a 30-day expiry.</li>
+          <li>Store this token in your host's secret manager (macOS Keychain, Linux <code>secret-tool</code>, or a <code>.env</code> file in the project root that you <code>.gitignore</code>). Never paste it into the agent's system prompt.</li>
+        </ol>
+
+        <h4>What this prevents</h4>
+        <ul style="list-style:none; display:grid; gap:.35rem; font-size:.9rem; color:var(--text-secondary); margin-top:var(--sp-md);">
+          <li>✓ The agent cannot access any other repository your personal account has access to</li>
+          <li>✓ If the agent leaks the token, it only exposes the one scoped repository</li>
+          <li>✓ Agent-authored commits do not appear in your personal contribution graph</li>
+          <li>✓ You can revoke the agent account's access entirely in one click</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">2</div>
+        <div>
+          <h3>Isolated SSH key for agent repositories</h3>
+          <p class="method-sub">The agent gets a key that only works for agent-account repos — not your personal repos</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <h4>Generate a dedicated agent SSH key</h4>
+        <pre class="code-block"><span class="comment"># Generate a separate key — do NOT reuse your personal key</span>
+<span class="prompt">$</span> ssh-keygen -t ed25519 -C "agent-key" \
+    -f ~/.ssh/agent_key -N ""    <span class="comment"># empty passphrase for non-interactive container use</span>
+
+<span class="comment"># Add the PUBLIC key to the agent GitHub account only</span>
+<span class="comment"># github.com → Settings → SSH keys → Add new</span>
+<span class="prompt">$</span> cat ~/.ssh/agent_key.pub</pre>
+
+        <h4>Configure SSH host alias</h4>
+        <pre class="code-block"><span class="comment"># Add to ~/.ssh/config on your host (or inject into container)</span>
+Host github-agent
+  HostName      github.com
+  User          git
+  IdentityFile  ~/.ssh/agent_key
+  IdentitiesOnly yes            <span class="comment"># never fall back to other keys</span>
+
+<span class="comment"># Test it</span>
+<span class="prompt">$</span> ssh -T github-agent
+<span class="comment"># Should print: Hi yourname-agent! ...</span></pre>
+
+        <h4>Mount only the agent key into the container</h4>
+        <pre class="code-block"><span class="comment"># Inject the agent key (read-only) and the SSH config snippet</span>
+<span class="prompt">$</span> docker run -it --rm \
+    -v "$(pwd)":/project:rw \
+    <span class="hi">-v ~/.ssh/agent_key:/home/agentuser/.ssh/id_ed25519:ro \</span>
+    <span class="hi">-v ./ssh_config_agent:/home/agentuser/.ssh/config:ro \</span>
+    -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+    --network agent-net \
+    claude-agent
+
+<span class="comment"># The container sees agent_key only. Your personal key (~/.ssh/id_ed25519)</span>
+<span class="comment"># is never mounted. Even prompt injection cannot exfiltrate it.</span></pre>
+
+        <h4>Git config inside the container</h4>
+        <pre class="code-block"><span class="comment"># Inside the container (or baked into Dockerfile):</span>
+git config --global user.name  "Agent Sandbox"
+git config --global user.email "agent@sandbox.local"
+
+<span class="comment"># Clone using the agent SSH alias (not github.com)</span>
+git clone git@github-agent:yourname-agent/my-project.git</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     GIT BUFFER SERVER
+     ===================================================== -->
+<section id="gitbuffer" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>📦 Local Git Buffer Server (Gitea)</h2>
+      <p class="section-sub">
+        The agent pushes to a local Gitea instance. You review the diff in Gitea's web UI.
+        Only you push from Gitea to the real upstream (GitHub/GitLab).
+        The agent never has credentials for your real upstream repository.
+      </p>
+    </div>
+
+    <div class="arch-diagram">
+<span class="safe">Agent (container/VM)</span>
+        │  git push
+        ▼
+<span class="mid">Gitea (localhost:3000)</span>  ◄──── You review diff in browser ────┐
+        │                                                        │
+        │  ✗ agent has no upstream credentials                   │
+        │  You pull + push manually when satisfied               │
+        ▼                                                        │
+<span class="safe">GitHub / GitLab (real upstream)</span>  ◄── git push origin ─────────────┘
+    </div>
+
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">1</div>
+        <div>
+          <h3>Start Gitea in Docker (5-minute setup)</h3>
+          <p class="method-sub">Gitea is a lightweight self-hosted git service with a web UI</p>
+        </div>
+      </div>
+      <div class="method-body">
+        <pre class="code-block"><span class="comment"># One command — Gitea runs at http://localhost:3000</span>
+<span class="prompt">$</span> docker run -d \
+    --name gitea \
+    --restart unless-stopped \
+    -p 3000:3000 \
+    -p 2222:22 \
+    -v gitea-data:/data \
+    gitea/gitea:latest
+
+<span class="comment"># First visit: http://localhost:3000</span>
+<span class="comment"># Complete the setup wizard (SQLite is fine for local use)</span>
+<span class="comment"># Create your account, then create a repository</span></pre>
+
+        <h4>Create a Gitea SSH key for the agent</h4>
+        <pre class="code-block"><span class="comment"># Generate a key for the agent to push to Gitea</span>
+<span class="prompt">$</span> ssh-keygen -t ed25519 -C "agent-gitea" \
+    -f ~/.ssh/agent_gitea_key -N ""
+
+<span class="comment"># Add public key to Gitea: http://localhost:3000 → Settings → SSH Keys</span>
+<span class="prompt">$</span> cat ~/.ssh/agent_gitea_key.pub
+
+<span class="comment"># Add Gitea host to SSH config</span>
+<span class="prompt">$</span> cat &gt;&gt; ~/.ssh/config &lt;&lt;'EOF'
+Host gitea-local
+  HostName      localhost
+  Port          2222
+  User          git
+  IdentityFile  ~/.ssh/agent_gitea_key
+  IdentitiesOnly yes
+EOF</pre>
+      </div>
+    </div>
+
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-num">2</div>
+        <div>
+          <h3>Configure the agent to push to Gitea only</h3>
+        </div>
+      </div>
+      <div class="method-body">
+        <pre class="code-block"><span class="comment"># Inside the container, clone from Gitea (not GitHub):</span>
+<span class="hi">agent:~$</span> git clone git@gitea-local:yourgiteauser/my-project.git
+
+<span class="comment"># The container has:</span>
+<span class="comment">#   agent_gitea_key  → can push to Gitea only</span>
+<span class="comment">#   NO GitHub / GitLab credentials whatsoever</span></pre>
+
+        <h4>Sync Gitea from the real upstream (on the host, before the session)</h4>
+        <pre class="code-block"><span class="comment"># On your host — pull from real upstream, push to Gitea</span>
+<span class="prompt">$</span> git remote add gitea  ssh://git@localhost:2222/yourgiteauser/my-project.git
+<span class="prompt">$</span> git remote add origin git@github.com:yourname/my-project.git
+
+<span class="prompt">$</span> git pull origin main
+<span class="prompt">$</span> git push gitea  main</pre>
+
+        <h4>Review and promote agent work (on the host, after the session)</h4>
+        <pre class="code-block"><span class="comment"># Open http://localhost:3000 in browser — review the diff in Gitea's UI</span>
+<span class="comment"># When satisfied:</span>
+
+<span class="prompt">$</span> git fetch gitea agent-branch
+<span class="prompt">$</span> git checkout agent-branch
+
+<span class="comment"># Review locally</span>
+<span class="prompt">$</span> git diff main...agent-branch
+
+<span class="comment"># Promote to real upstream</span>
+<span class="prompt">$</span> git push origin agent-branch
+<span class="comment"># Then open a PR on GitHub from your personal account</span></pre>
+
+        <div class="callout callout-success" style="margin-top:var(--sp-lg);">
+          <div class="callout-title">✓ Why this matters</div>
+          <p>The agent's git credentials are Gitea-only. Even if the agent is compromised by prompt injection and instructed to push to a different remote, it has no credentials to do so. The human checkpoint between Gitea and GitHub is structural — it cannot be bypassed by the agent.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     DMZ SETUP
+     ===================================================== -->
+<section id="dmz" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🔒 Secondary Sandbox Server in a DMZ</h2>
+      <p class="section-sub">
+        For shared research environments or lab servers: move the agent entirely off your workstation
+        onto a dedicated sandboxed server in a network DMZ. Your workstation only accesses it via SSH —
+        it never runs agent code locally.
+      </p>
+    </div>
+
+    <div class="arch-diagram">
+        <span class="safe">Your workstation</span>  (no agent code, no agent credentials)
+               │  SSH (port 22 only)
+               ▼
+       <span class="mid">┌──────────────────────────────────────────────┐</span>
+       <span class="mid">│             DMZ Sandbox Server               │</span>
+       <span class="mid">│  • Agent containers (Docker / Podman)        │</span>
+       <span class="mid">│  • Gitea git buffer (localhost:3000)         │</span>
+       <span class="mid">│  • Egress firewall: AI API only              │</span>
+       <span class="mid">│  • No access to corporate LAN                │</span>
+       <span class="mid">└──────────────────────────────────────────────┘</span>
+               │  Outbound HTTPS (AI API endpoint only)
+               ▼
+       <span class="safe">Anthropic / OpenAI API</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-xl); margin-top:var(--sp-xl);">
+
+      <div class="method-card" style="margin-bottom:0;">
+        <div class="method-header" style="padding:var(--sp-lg);">
+          <div>
+            <h3 style="font-size:1.1rem;">Network configuration</h3>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul class="checklist" style="font-size:.88rem;">
+            <li>DMZ server has no route to the corporate LAN — only internet and the reverse path from your workstation</li>
+            <li>Firewall egress allowlist: only the AI API IP ranges — block GitHub raw, PyPI, npm CDNs to prevent PoC download</li>
+            <li>Inbound: SSH from your workstation only; nothing else</li>
+            <li>Separate network interface and VLAN from your main workstation</li>
+            <li>DNS resolves only to AI API endpoints — sinkhole or block all other external names</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="method-card" style="margin-bottom:0;">
+        <div class="method-header" style="padding:var(--sp-lg);">
+          <div>
+            <h3 style="font-size:1.1rem;">Server hardening checklist</h3>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul class="checklist" style="font-size:.88rem;">
+            <li>Run agent containers as non-root with <code>--cap-drop=ALL</code></li>
+            <li>Set <code>kernel.yama.ptrace_scope=2</code> and <code>unprivileged_userns_clone=0</code></li>
+            <li>Enable automatic unattended security upgrades (kernel patches applied within 48 hours)</li>
+            <li>Enable auditd — log all exec, open, and network syscalls from the agent user</li>
+            <li>Gitea running locally on the sandbox server — agent pushes there; you pull from Gitea over SSH</li>
+            <li>No shared filesystem mounts with other users or services</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 style="margin:var(--sp-2xl) 0 var(--sp-lg);">Day-to-day workflow with a DMZ server</h3>
+    <pre class="code-block"><span class="comment"># From your workstation — push project to the sandbox server</span>
+<span class="prompt">$</span> ssh agent-dmz "cd ~/project &amp;&amp; git pull gitea main"
+
+<span class="comment"># Take a snapshot (using LVM thin provisioning or ZFS snapshot)</span>
+<span class="prompt">$</span> ssh agent-dmz "sudo zfs snapshot rpool/agent-home@pre-session"
+
+<span class="comment"># Start an agent session via SSH + tmux (so it survives disconnects)</span>
+<span class="prompt">$</span> ssh -t agent-dmz "tmux new-session -s agent 'cd ~/project &amp;&amp; claude'"
+
+<span class="comment"># Detach with Ctrl-B then D; reattach later:</span>
+<span class="prompt">$</span> ssh -t agent-dmz "tmux attach -t agent"
+
+<span class="comment"># After session: review diff on the sandbox, pull to workstation, push to upstream</span>
+<span class="prompt">$</span> ssh agent-dmz "cd ~/project &amp;&amp; git diff HEAD"
+<span class="prompt">$</span> git fetch ssh://agent-dmz/~/project agent-branch
+<span class="prompt">$</span> git push origin agent-branch</pre>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     QUICK REFERENCE MATRIX
+     ===================================================== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Quick Reference — Setup Comparison</h2>
+    </div>
+    <div class="comp-table-wrap">
+      <table class="comp-table" style="font-size:.85rem;">
+        <thead>
+          <tr>
+            <th>Setup</th>
+            <th>Tools supported</th>
+            <th>Setup time</th>
+            <th>Host filesystem protected</th>
+            <th>Host SSH keys protected</th>
+            <th>Snapshot rollback</th>
+            <th>Kernel LPE blast radius</th>
+            <th>Autonomy level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cloud web (claude.ai/code)</strong></td>
+            <td><span class="tool-tag">Claude Code Web</span></td>
+            <td>15 min</td>
+            <td>✓ Complete</td>
+            <td>✓ Complete</td>
+            <td>Via PR revert</td>
+            <td>Provider's problem</td>
+            <td><span class="lvl-pill lvl-2">L2</span></td>
+          </tr>
+          <tr>
+            <td><strong>Docker container</strong></td>
+            <td><span class="tool-tag">claude</span> <span class="tool-tag">codex</span> <span class="tool-tag">opencode</span></td>
+            <td>30 min</td>
+            <td>✓ If correctly mounted</td>
+            <td>✓ If not mounted</td>
+            <td>Via git commit</td>
+            <td>Container → host kernel</td>
+            <td><span class="lvl-pill lvl-3">L3</span></td>
+          </tr>
+          <tr>
+            <td><strong>Vagrant + VirtualBox</strong></td>
+            <td><span class="tool-tag">claude</span> <span class="tool-tag">codex</span> <span class="tool-tag">opencode</span></td>
+            <td>20 min</td>
+            <td>✓ If not shared</td>
+            <td>✓ If not shared</td>
+            <td>✓ vagrant snapshot</td>
+            <td>VM kernel (isolated)</td>
+            <td><span class="lvl-pill lvl-3">L3</span></td>
+          </tr>
+          <tr>
+            <td><strong>KVM / libvirt</strong></td>
+            <td><span class="tool-tag">claude</span> <span class="tool-tag">codex</span> <span class="tool-tag">opencode</span></td>
+            <td>45 min</td>
+            <td>✓ virtiofs scoped mount</td>
+            <td>✓ Not accessible</td>
+            <td>✓ virsh snapshot</td>
+            <td>VM kernel (isolated)</td>
+            <td><span class="lvl-pill lvl-3">L3</span></td>
+          </tr>
+          <tr>
+            <td><strong>+ Buffer identity</strong></td>
+            <td>Any of the above</td>
+            <td>+10 min</td>
+            <td>—</td>
+            <td>✓ Per-purpose key</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Required at L3+</td>
+          </tr>
+          <tr>
+            <td><strong>+ Local Gitea buffer</strong></td>
+            <td>Any of the above</td>
+            <td>+10 min</td>
+            <td>—</td>
+            <td>✓ No upstream creds</td>
+            <td>Via Gitea history</td>
+            <td>—</td>
+            <td>Adds human gate</td>
+          </tr>
+          <tr>
+            <td><strong>DMZ sandbox server</strong></td>
+            <td><span class="tool-tag">claude</span> <span class="tool-tag">codex</span> <span class="tool-tag">opencode</span></td>
+            <td>2–4 hours</td>
+            <td>✓ Complete</td>
+            <td>✓ Complete</td>
+            <td>✓ ZFS / LVM snapshot</td>
+            <td>Isolated server</td>
+            <td><span class="lvl-pill lvl-3">L3</span>–<span class="lvl-pill lvl-4">L4</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem; color:var(--text-muted); margin-top:.75rem;">
+      All setups above assume you review changes before pushing to a real upstream repository.
+      Skipping that review step raises the effective autonomy level by one.
+    </p>
+  </div>
+</section>
+
+<!-- Keep it simple callout -->
+<section class="section">
+  <div class="container" style="max-width:var(--prose-w);">
+    <div class="callout callout-success">
+      <div class="callout-title">✓ The minimum safe setup for most student and researcher use cases</div>
+      <p>
+        <strong>Cloud web workflow + dedicated GitHub account + review before merge.</strong>
+        This takes 15 minutes to set up, requires no new software on your machine,
+        and protects everything on your local system by design.
+        Add the Docker container setup when you need to work with code that is not yet on GitHub,
+        or when you want to test autonomous tasks without pushing.
+        Add the buffer identity and Gitea server when you work with confidential research data.
+        Add the DMZ server when you run agents for extended periods on shared infrastructure.
+      </p>
+    </div>
+
+    <h3 style="margin:var(--sp-2xl) 0 var(--sp-lg);">Further reading</h3>
+    <div class="resource-grid">
+      <div class="res-card">
+        <span class="res-type status-active">Internal</span>
+        <div class="res-body">
+          <h4>Autonomy Levels — what level is this setup?</h4>
+          <p>Understand the L1–L5 framework and how each setup maps to a risk level.</p>
+          <a href="levels.html" class="res-link">levels.html →</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <span class="res-type status-active">Internal</span>
+        <div class="res-body">
+          <h4>Deployment checklists — L2 and L3</h4>
+          <p>The complete pre-deployment checklists for the setups described on this page.</p>
+          <a href="recommendations.html#checklists" class="res-link">recommendations.html →</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <span class="res-type status-active">Internal</span>
+        <div class="res-body">
+          <h4>The 2026 Linux LPE cluster — why egress restriction matters</h4>
+          <p>Six working root exploits in 26 days, all with public PoCs. Why non-root alone is insufficient.</p>
+          <a href="incidents.html#lpe-arsenal" class="res-link">incidents.html →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <div class="nav-brand-icon">A</div>
+        Agentic AI Security
+      </div>
+      <p>A reference framework for the safe deployment of AI agents. Based on publicly documented incidents and standards as of May 2026.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="incidents.html">Incidents</a></li>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="standards.html">Standards</a></li>
+        <li><a href="recommendations.html">Guidance</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="howto.html">How To</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>This Page</h4>
+      <ul>
+        <li><a href="#decision">Quick Decision Guide</a></li>
+        <li><a href="#cloud">Cloud Workflows</a></li>
+        <li><a href="#container">Container Setup</a></li>
+        <li><a href="#vm">VM Setup</a></li>
+        <li><a href="#identity">Buffer Identity</a></li>
+        <li><a href="#gitbuffer">Git Buffer Server</a></li>
+        <li><a href="#dmz">DMZ Setup</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Related</h4>
+      <ul>
+        <li><a href="levels.html">Autonomy Levels</a></li>
+        <li><a href="recommendations.html#checklists">Deployment Checklists</a></li>
+        <li><a href="incidents.html#lpe-arsenal">LPE Arsenal</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Agentic AI Security Framework. Content based on publicly documented incidents and standards as of May 2026.</p>
+    <p>For educational and informational purposes.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
